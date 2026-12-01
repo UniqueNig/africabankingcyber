@@ -22,8 +22,25 @@ const title = "Africa Banking Cyber-AI & Resilience Summit";
 const description =
   "A regional summit series in Lagos, Johannesburg and Nairobi for Africa's banking, cybersecurity, AI and resilience leaders. Organised by OLAK Events.";
 
+/**
+ * Base URL for social share links. Accepts "example.com" or "https://example.com";
+ * on Vercel falls back to the project's production domain.
+ */
+function siteUrl() {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    "localhost:3000";
+  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `${raw.startsWith("localhost") ? "http" : "https"}://${raw}`;
+  try {
+    return new URL(withProtocol);
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: siteUrl(),
   title: { default: title, template: `%s | ${title}` },
   description,
   openGraph: {

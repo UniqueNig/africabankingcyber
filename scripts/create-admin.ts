@@ -8,16 +8,52 @@ import mongoose from "mongoose";
 import { createInterface } from "node:readline/promises";
 import { AdminUserModel } from "../src/models";
 
-async function askHidden(question: string) {
-  const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-  // Mute echo while typing the password.
-  const out = rl as unknown as { _writeToOutput: (s: string) => void };
-  const write = out._writeToOutput.bind(rl);
-  out._writeToOutput = (s: string) => write(s.startsWith(question) ? s : "*");
-  const answer = await rl.question(question);
-  rl.close();
-  process.stdout.write("\n");
-  return answer;
+/** Reads a password from the keyboard, showing * for each character. */
+async function askHidden(question: string): Promise<string> {
+  const stdin = process.stdin;
+  process.stdout.write(question);
+
+  // Piped input (no terminal): read one line as-is.
+  if (!stdin.isTTY) {
+    const rl = createInterface({ input: stdin });
+    const line = await rl[Symbol.asyncIterator]().next();
+    rl.close();
+    return String(line.value ?? "");
+  }
+
+  return new Promise((resolve, reject) => {
+    let value = "";
+    stdin.setRawMode(true);
+    stdin.resume();
+    stdin.setEncoding("utf8");
+
+    const done = (err?: Error) => {
+      stdin.setRawMode(false);
+      stdin.pause();
+      stdin.off("data", onData);
+      process.stdout.write("\n");
+      if (err) reject(err);
+      else resolve(value);
+    };
+
+    const onData = (chunk: string) => {
+      for (const ch of chunk) {
+        if (ch === "\r" || ch === "\n") return done();
+        if (ch === "\u0003") return done(new Error("Cancelled.")); // Ctrl+C
+        if (ch === "\u0008" || ch === "\u007f") {
+          // Backspace
+          if (value.length) {
+            value = value.slice(0, -1);
+            process.stdout.write("\b \b");
+          }
+        } else if (ch >= " ") {
+          value += ch;
+          process.stdout.write("*");
+        }
+      }
+    };
+    stdin.on("data", onData);
+  });
 }
 
 async function main() {
