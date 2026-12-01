@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Africa Banking Cyber-AI & Resilience Summit
 
-## Getting Started
+Website for the summit series (West Africa, South Africa, East Africa and the AI Forum Nigeria), organised by OLAK Events.
 
-First, run the development server:
+The stack is Next.js 16 (App Router), Tailwind CSS v4, Motion, Embla Carousel and MongoDB with Mongoose. It deploys to Vercel.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Without `MONGODB_URI` set, the site runs on the starter content in `src/lib/defaults.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connect MongoDB
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Create a free cluster on MongoDB Atlas and copy its connection string.
+2. Copy `.env.example` to `.env.local` and set `MONGODB_URI`.
+3. Run `npm run seed` to copy the starter content into the database. This replaces any existing content.
 
-## Learn More
+The home page re-reads content from MongoDB at most every 5 minutes (`revalidate = 300`). If the database can't be reached, the site falls back to the starter content.
 
-To learn more about Next.js, take a look at the following resources:
+## Content dashboard (`/admin`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The client's team edits the site at `/admin`, with no developer needed. The dashboard covers:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Site settings: hero text and images, About the Summit, footer and contact details
+- Events, Global Advisors, Past Event Partners, Media Partners, Gallery, Event Videos and Testimonials
 
-## Deploy on Vercel
+In each list you can add, edit, delete and reorder items. In the Gallery you can upload many photos at once. For videos, paste any YouTube link and the dashboard extracts the video ID. Saved changes appear on the public site straight away.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Add these to `.env.local` (see `.env.example`):
+   - `MONGODB_URI`
+   - `SESSION_SECRET`: a random string of 32 or more characters. Generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`.
+   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`: from the free plan at cloudinary.com. Without these, image uploads are switched off, but everything else works.
+2. Create a login:
+
+   ```bash
+   npm run create-admin -- name@company.com "Full Name"
+   ```
+
+   The script asks for a password (10 characters minimum). Run it again with the same email to reset that password.
+
+### How it's secured
+
+- Logins use bcrypt-hashed passwords and a signed, httpOnly session cookie that lasts 7 days.
+- `src/proxy.ts` redirects logged-out visitors away from `/admin`. Every admin page and server action also re-checks the session on the server.
+- Every save is checked against the field rules in `src/lib/admin/collections.ts`. Links must start with `http(s)`. Images must be a site path or a Cloudinary URL.
+- Image files upload straight from the browser to Cloudinary using a short-lived signature, so the Cloudinary secret never leaves the server.
+
+## Deploy to Vercel
+
+1. Push the repo to GitHub and import it in Vercel.
+2. Add these environment variables: `MONGODB_URI`, `SESSION_SECRET`, the three `CLOUDINARY_*` keys, and `NEXT_PUBLIC_SITE_URL` (the live domain, used for social share links).
+3. In MongoDB Atlas, under Network Access, allow connections from `0.0.0.0/0`. Vercel doesn't use fixed IP addresses.
+4. Run `npm run seed` once against the production database, then `npm run create-admin`.
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/app/page.tsx` | Home page. Sections appear in the order the brief lists them. |
+| `src/components/site/` | Page sections: Header, Hero, About, Events, Advisors, Partners, Gallery, Videos, Testimonials, Footer |
+| `src/components/ui/` | Shared pieces: compare slider, network canvas, scroll reveal, video modal |
+| `src/lib/defaults.ts` | Starter content. Lines marked `TODO(client)` are waiting on the client. |
+| `src/models/` | Mongoose models: Event, Advisor, Partner, GalleryImage, Video, Settings, AdminUser |
+| `src/app/admin/` | Dashboard pages and server actions (`actions.ts`) |
+| `src/lib/admin/collections.ts` | Fields and labels for every list the dashboard edits |
+| `src/lib/auth/` | Session cookie and the `verifySession()` check |
+| `scripts/create-admin.ts` | Creates a dashboard login or resets its password |
+| `scripts/optimize-assets.mjs` | Converts the client's raw images into compressed WebP files in `public/` |
+| `scripts/seed.ts` | Loads the starter content into MongoDB |
+
+## Adding new client images
+
+Put the new files in the extracted Drive folder, add them to the lists in `scripts/optimize-assets.mjs`, then run:
+
+```bash
+npm run optimize-assets -- "<path to extracted Drive folder>"
+```

@@ -1,0 +1,208 @@
+/**
+ * Describes every editable list in the dashboard. Shared by the server
+ * (validation, queries) and the client (forms), so keep it plain data.
+ */
+
+export type FieldType =
+  | "text"
+  | "textarea"
+  | "url"
+  | "email"
+  | "number"
+  | "select"
+  | "image"
+  | "images"
+  | "paragraphs"
+  | "links";
+
+export type Field = {
+  name: string;
+  label: string;
+  type: FieldType;
+  required?: boolean;
+  placeholder?: string;
+  help?: string;
+  options?: { value: string; label: string }[];
+  /** Upload folder in Cloudinary. */
+  folder?: string;
+};
+
+export type CollectionKey =
+  | "events"
+  | "advisors"
+  | "partners-past"
+  | "partners-media"
+  | "gallery"
+  | "videos"
+  | "testimonials";
+
+export type CollectionConfig = {
+  key: CollectionKey;
+  label: string;
+  singular: string;
+  description: string;
+  model: "Event" | "Advisor" | "Partner" | "GalleryImage" | "Video";
+  /** Values every item in this list has (e.g. partner category). */
+  fixed?: Record<string, string>;
+  fields: Field[];
+  titleField: string;
+  subtitleField?: string;
+  imageField?: string;
+  /** youtubeId field: show the YouTube thumbnail in the list. */
+  youtubeField?: string;
+  /** Allow selecting many images at once to create one item per image. */
+  bulkImageField?: string;
+};
+
+export const COLLECTIONS: CollectionConfig[] = [
+  {
+    key: "events",
+    label: "Events",
+    singular: "Event",
+    description: "The cards under “Our Upcoming Events Across Africa”, also used for the header menu.",
+    model: "Event",
+    titleField: "title",
+    subtitleField: "city",
+    imageField: "image",
+    fields: [
+      { name: "title", label: "Event name", type: "text", required: true },
+      { name: "navLabel", label: "Menu label", type: "text", required: true, placeholder: "West Africa", help: "Short name shown in the header menu." },
+      { name: "slug", label: "Slug", type: "text", required: true, placeholder: "west-africa", help: "Lowercase letters, numbers and dashes. Must be unique." },
+      { name: "city", label: "City", type: "text", required: true },
+      { name: "country", label: "Country", type: "text", required: true },
+      { name: "venue", label: "Venue", type: "text", placeholder: "Eko Hotel & Suites" },
+      { name: "dateLabel", label: "Date", type: "text", placeholder: "June 10 – 11, 2027", help: "Leave empty to show “Date to be announced”." },
+      { name: "websiteUrl", label: "Website link", type: "url", placeholder: "https://…" },
+      { name: "image", label: "Card image", type: "image", required: true, folder: "events" },
+      { name: "logo", label: "Event logo", type: "image", folder: "events" },
+    ],
+  },
+  {
+    key: "advisors",
+    label: "Global Advisors",
+    singular: "Advisor",
+    description: "People shown in the Global Advisors section.",
+    model: "Advisor",
+    titleField: "name",
+    subtitleField: "organization",
+    imageField: "photo",
+    fields: [
+      { name: "name", label: "Full name", type: "text", required: true },
+      { name: "role", label: "Role / title", type: "text", required: true },
+      { name: "organization", label: "Organization", type: "text", required: true },
+      { name: "country", label: "Country", type: "text" },
+      { name: "photo", label: "Photo", type: "image", required: true, folder: "advisors", help: "Portrait, at least 600×800px." },
+    ],
+  },
+  {
+    key: "partners-past",
+    label: "Past Event Partners",
+    singular: "Partner",
+    description: "Logos in the Past Event Partners slideshow.",
+    model: "Partner",
+    fixed: { category: "past" },
+    titleField: "name",
+    imageField: "logo",
+    fields: [
+      { name: "name", label: "Company name", type: "text", required: true },
+      { name: "logo", label: "Logo", type: "image", required: true, folder: "partners", help: "PNG/SVG with a transparent or white background." },
+      { name: "url", label: "Website link", type: "url" },
+    ],
+  },
+  {
+    key: "partners-media",
+    label: "Media Partners",
+    singular: "Media partner",
+    description: "Logos in the Regional Media Partners grid.",
+    model: "Partner",
+    fixed: { category: "media" },
+    titleField: "name",
+    imageField: "logo",
+    fields: [
+      { name: "name", label: "Company name", type: "text", required: true },
+      { name: "logo", label: "Logo", type: "image", required: true, folder: "media" },
+      { name: "url", label: "Website link", type: "url" },
+    ],
+  },
+  {
+    key: "gallery",
+    label: "Gallery",
+    singular: "Photo",
+    description: "Photos in “Our Past Events in Pictures”. Select several files at once to add them in bulk.",
+    model: "GalleryImage",
+    titleField: "alt",
+    imageField: "src",
+    bulkImageField: "src",
+    fields: [
+      { name: "src", label: "Photo", type: "image", required: true, folder: "gallery" },
+      { name: "alt", label: "Description", type: "text", placeholder: "Panel session on AI and cybersecurity", help: "Read aloud by screen readers." },
+    ],
+  },
+  {
+    key: "videos",
+    label: "Event Videos",
+    singular: "Video",
+    description: "YouTube videos in “Our Events in Videos”.",
+    model: "Video",
+    fixed: { kind: "highlight" },
+    titleField: "title",
+    subtitleField: "label",
+    youtubeField: "youtubeId",
+    fields: [
+      { name: "youtubeId", label: "YouTube link or ID", type: "text", required: true, placeholder: "https://youtu.be/heEN8dzOpMY" },
+      { name: "title", label: "Title", type: "text", required: true },
+      { name: "label", label: "Small label", type: "text", placeholder: "Highlights" },
+    ],
+  },
+  {
+    key: "testimonials",
+    label: "Testimonials",
+    singular: "Testimonial",
+    description: "Vertical video cards in “Testimonials from our Community”.",
+    model: "Video",
+    fixed: { kind: "testimonial" },
+    titleField: "person",
+    subtitleField: "role",
+    youtubeField: "youtubeId",
+    fields: [
+      { name: "youtubeId", label: "YouTube link or ID", type: "text", required: true, placeholder: "https://youtu.be/VpMSv1F0D1o" },
+      { name: "person", label: "Person's name", type: "text", required: true },
+      { name: "role", label: "Role and company", type: "text", required: true },
+      { name: "label", label: "Event badge", type: "text", placeholder: "The AI Forum Nigeria" },
+      { name: "title", label: "Video title", type: "text", required: true, placeholder: "Key takeaways from The AI Forum Nigeria" },
+    ],
+  },
+];
+
+export const SETTINGS_FIELDS: { section: string; fields: Field[] }[] = [
+  {
+    section: "Hero",
+    fields: [
+      { name: "heroTitle", label: "Title", type: "text", required: true },
+      { name: "heroSubtitle", label: "Subtitle", type: "textarea", required: true },
+      { name: "heroImages", label: "Slideshow images", type: "images", required: true, folder: "hero", help: "Landscape photos, at least 1920px wide." },
+    ],
+  },
+  {
+    section: "About the Summit",
+    fields: [
+      { name: "aboutTitle", label: "Heading", type: "text", required: true },
+      { name: "aboutParagraphs", label: "Paragraphs", type: "paragraphs", required: true },
+      { name: "aboutImage", label: "Image", type: "image", required: true, folder: "about" },
+    ],
+  },
+  {
+    section: "Footer & contact",
+    fields: [
+      { name: "organizerName", label: "Organizer name", type: "text", required: true },
+      { name: "organizerLogo", label: "Organizer logo", type: "image", folder: "brand" },
+      { name: "contactEmail", label: "Contact email", type: "email", required: true },
+      { name: "contactPhone", label: "Contact phone", type: "text", required: true },
+      { name: "socials", label: "Social links", type: "links", help: "e.g. LinkedIn, Instagram, X, YouTube." },
+    ],
+  },
+];
+
+export function getCollection(key: string) {
+  return COLLECTIONS.find((c) => c.key === key);
+}

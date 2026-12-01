@@ -1,0 +1,168 @@
+"use client";
+
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { CompareImage } from "../ui/CompareImage";
+import { NetworkCanvas } from "../ui/NetworkCanvas";
+
+type Props = {
+  title: string;
+  subtitle: string;
+  images: string[];
+  cities: string[];
+  contactEmail: string;
+};
+
+const SLIDE_MS = 8000;
+const ease = [0.16, 1, 0.3, 1] as const;
+
+export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length < 2) return;
+    const id = setInterval(() => setIndex((i) => (i + 1) % images.length), SLIDE_MS);
+    return () => clearInterval(id);
+  }, [images.length]);
+
+  return (
+    <section aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink-0">
+      {/* Slides: each is a photo / cyber-scan comparison */}
+      {images.map((src, i) => (
+        <div
+          key={src}
+          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-cyber ${i === index ? "z-[1] opacity-100" : "z-0 opacity-0"}`}
+          aria-hidden={i !== index}
+        >
+          <CompareImage
+            src={src}
+            alt="Panel session at a past OLAK Events summit"
+            sizes="100vw"
+            preload={i === 0}
+            autoSweep={i === index}
+            initial={58}
+            handleSize="lg"
+            className={`size-full ${i === index ? "scale-100" : "scale-105"} transition-transform duration-[8000ms] ease-linear`}
+          />
+        </div>
+      ))}
+
+      {/* Legibility gradients + cyber layers */}
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-t from-ink-1 via-ink-1/55 to-ink-0/40" />
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-linear-to-r from-ink-0/90 via-ink-0/40 to-transparent" />
+      <NetworkCanvas className="absolute inset-0 z-[3] opacity-70" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-px animate-scan bg-linear-to-r from-transparent via-cyber to-transparent shadow-[0_0_24px_4px_rgb(40_161_239/0.6)]" />
+
+      {/* Copy */}
+      <div className="pointer-events-none relative z-[4] w-full pt-36 pb-20 sm:pb-24">
+        <div className="container-site">
+          <div className="max-w-3xl">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease }}
+              className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-tech text-xs font-semibold tracking-[0.25em] text-cyber-2 uppercase sm:text-sm"
+            >
+              <span className="h-px w-10 bg-cyber" />
+              {cities.map((c, i) => (
+                <span key={c} className="flex items-center gap-3">
+                  {i > 0 && <span className="size-1 rounded-full bg-gold" />}
+                  {c}
+                </span>
+              ))}
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.1, ease }}
+              className="font-display text-4xl leading-[1.05] font-black tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl"
+            >
+              {renderTitle(title)}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.25, ease }}
+              className="mt-6 max-w-2xl text-lg leading-relaxed text-text-2 sm:text-xl"
+            >
+              {subtitle}
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, delay: 0.4, ease }}
+              className="pointer-events-auto mt-9 flex flex-wrap gap-3"
+            >
+              <a
+                href="#events"
+                className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-cyber to-royal px-7 py-3.5 font-display font-bold text-white shadow-[0_10px_40px_-10px_rgb(40_161_239/0.9)] transition hover:shadow-[0_10px_50px_-6px_rgb(40_161_239/1)]"
+              >
+                Explore Our Events
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </a>
+              <a
+                href={`mailto:${contactEmail}?subject=Speaking%20%2F%20Partnership%20Inquiry`}
+                className="inline-flex items-center gap-2 rounded-full border border-rule-2 bg-ink-1/40 px-7 py-3.5 font-display font-bold text-white backdrop-blur-md transition hover:border-cyber hover:text-cyber-2"
+              >
+                Partner With Us
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Slide progress */}
+      {images.length > 1 && (
+        <div className="absolute right-5 bottom-8 z-[5] flex gap-2 sm:right-8">
+          {images.map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show slide ${i + 1}`}
+              aria-current={i === index}
+              className="relative h-1 w-10 overflow-hidden rounded-full bg-white/20"
+            >
+              {i === index && (
+                <motion.span
+                  key={index}
+                  className="absolute inset-y-0 left-0 bg-cyber"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
+                  transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <a
+        href="#about"
+        aria-label="Scroll to About the Summit"
+        className="absolute bottom-7 left-1/2 z-[5] hidden -translate-x-1/2 flex-col items-center gap-2 font-tech text-[10px] tracking-[0.3em] text-text-3 uppercase sm:flex"
+      >
+        Scroll
+        <ArrowDown className="size-4 animate-bounce text-cyber" />
+      </a>
+    </section>
+  );
+}
+
+/** Highlight "Cyber-AI" in the title with the brand gradient. */
+function renderTitle(title: string) {
+  const key = "Cyber-AI";
+  const at = title.indexOf(key);
+  if (at < 0) return title;
+  return (
+    <>
+      {title.slice(0, at)}
+      <span className="text-gradient-cyber">{key}</span>
+      {title.slice(at + key.length)}
+    </>
+  );
+}
