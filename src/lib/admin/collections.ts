@@ -198,7 +198,9 @@ export const SETTINGS_FIELDS: { section: string; fields: Field[] }[] = [
       { name: "organizerLogo", label: "Organizer logo", type: "image", folder: "brand" },
       { name: "contactEmail", label: "Contact email", type: "email", required: true },
       { name: "contactPhone", label: "Contact phone", type: "text", required: true },
-      { name: "socials", label: "Social links", type: "links", help: "e.g. LinkedIn, Instagram, X, YouTube." },
+      { name: "linkedinUrl", label: "LinkedIn link", type: "url", placeholder: "https://www.linkedin.com/company/…", help: "Leave empty to show the icon without a link." },
+      { name: "xUrl", label: "X (Twitter) link", type: "url", placeholder: "https://x.com/…" },
+      { name: "instagramUrl", label: "Instagram link", type: "url", placeholder: "https://www.instagram.com/…" },
     ],
   },
 ];

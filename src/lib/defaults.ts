@@ -23,7 +23,10 @@ export const defaultContent: SiteContent = {
     contactPhone: "+234 906 812 8517",
     organizerName: "OLAK Events Group",
     organizerLogo: undefined, // TODO(client): OLAK logo
-    socials: [], // TODO(client): social links
+    // TODO(client): social links. Icons show unlinked until these are set.
+    linkedinUrl: undefined,
+    xUrl: undefined,
+    instagramUrl: undefined,
   },
 
   // TODO(client): dates, venues and website links for each event

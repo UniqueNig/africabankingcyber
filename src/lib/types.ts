@@ -63,7 +63,10 @@ export type SiteSettings = {
   contactPhone: string;
   organizerName: string;
   organizerLogo?: string;
-  socials: { label: string; url: string }[];
+  /** Footer icons always show; each becomes a link once its URL is set. */
+  linkedinUrl?: string;
+  xUrl?: string;
+  instagramUrl?: string;
 };
 
 export type SiteContent = {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { SocialIcons } from "./SocialIcons";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   const tel = settings.contactPhone.replace(/[^\d+]/g, "");
@@ -51,17 +52,9 @@ export function Footer({ settings }: { settings: SiteSettings }) {
               </a>
             </li>
           </ul>
-          {settings.socials.length > 0 && (
-            <ul className="mt-5 flex gap-4 text-sm">
-              {settings.socials.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-text-3 transition hover:text-cyber">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="mt-6">
+            <SocialIcons settings={settings} />
+          </div>
         </div>
       </div>
 
