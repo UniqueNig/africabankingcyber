@@ -11,7 +11,8 @@ export const defaultContent: SiteContent = {
     // TODO(client): confirm tagline
     heroSubtitle:
       "Bringing together Africa's banking, security and technology leaders to secure the continent's financial future in the age of AI.",
-    heroImages: ["/gallery/event-03.webp", "/gallery/event-04.webp", "/gallery/event-14.webp"],
+    // Generic themed images supplied by the client (not event photos).
+    heroImages: ["/backgrounds/soc-video-wall.webp"],
     aboutTitle: "About the Summit",
     // TODO(client): replace with the approved "About the Summit" text
     aboutParagraphs: [
@@ -19,7 +20,7 @@ export const defaultContent: SiteContent = {
       "Each edition — in West, South and East Africa — focuses on the practical realities of defending banks and fintechs: AI-driven threats and defences, operational resilience, regulatory compliance and the talent needed to secure Africa's digital economy.",
     ],
     aboutImage: "/gallery/event-05.webp",
-    eventsBg: "/gallery/event-01.webp",
+    eventsBg: "/backgrounds/soc-command-room.webp",
     partnersBg: "/gallery/event-15.webp",
     testimonialsBg: "/gallery/event-02.webp",
     contactEmail: "partnerships@olak-events.com",

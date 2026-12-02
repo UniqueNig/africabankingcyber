@@ -37,7 +37,7 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
         >
           <CompareImage
             src={src}
-            alt="Panel session at a past OLAK Events summit"
+            alt="Cyber security operations centre"
             sizes="100vw"
             preload={i === 0}
             autoSweep={i === index}
