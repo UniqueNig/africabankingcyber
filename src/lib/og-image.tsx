@@ -14,15 +14,29 @@ export const ogAlt =
 
 const asset = (p: string) => readFile(join(process.cwd(), "src/assets", p));
 
-export async function renderOgImage() {
+type OgOptions = {
+  /** Line above the title (cities, or region and date). */
+  eyebrow?: string[];
+  subtitle?: string;
+  /** PNG in src/assets/og, with its size at 110px tall. */
+  logo?: { file: string; width: number };
+};
+
+export async function renderOgImage({
+  eyebrow = ["Lagos", "Johannesburg", "Nairobi"],
+  subtitle = "Banking, cybersecurity and AI leaders securing Africa's financial future.",
+  logo: logoOpt = { file: "logo.png", width: 210 },
+}: OgOptions = {}) {
   const [display900, display800, text500, tech600, logo, emblem] = await Promise.all([
     asset("fonts/red-hat-display-latin-900-normal.woff"),
     asset("fonts/red-hat-display-latin-800-normal.woff"),
     asset("fonts/red-hat-text-latin-500-normal.woff"),
     asset("fonts/chakra-petch-latin-600-normal.woff"),
-    asset("og/logo.png"),
+    asset(`og/${logoOpt.file}`),
     asset("og/emblem.png"),
   ]);
+  // Regional images carry more text (three-part eyebrow, long strapline): tighten the type.
+  const compact = subtitle.length > 80 || eyebrow.join("").length > 28;
   const png = (buf: Buffer) => `data:image/png;base64,${buf.toString("base64")}`;
   const dot = { width: 8, height: 8, borderRadius: 8, background: "#D4A94E", margin: "0 16px", display: "flex" } as const;
 
@@ -82,28 +96,24 @@ export async function renderOgImage() {
         <div style={{ position: "relative", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "54px 64px 56px", width: 760 }}>
           <div style={{ display: "flex" }}>
             <div style={{ display: "flex", background: "#ffffff", borderRadius: 18, padding: "10px 16px", boxShadow: "0 0 36px rgba(40,161,239,0.55)" }}>
-              <img src={png(logo)} width={210} height={110} alt="" />
+              <img src={png(logo)} width={logoOpt.width} height={110} alt="" />
             </div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", alignItems: "center", fontFamily: "Chakra Petch", fontSize: 22, letterSpacing: 5, color: "#7FC8F6", textTransform: "uppercase" }}>
+            <div style={{ display: "flex", alignItems: "center", fontFamily: "Chakra Petch", fontSize: compact ? 18 : 22, letterSpacing: compact ? 3 : 5, color: "#7FC8F6", textTransform: "uppercase", whiteSpace: "nowrap" }}>
               <div style={{ width: 40, height: 2, background: "#28A1EF", marginRight: 16, display: "flex" }} />
-              Lagos
-              <div style={dot} />
-              Johannesburg
-              <div style={dot} />
-              Nairobi
+              {eyebrow.flatMap((item, i) => (i === 0 ? [<span key={item} style={{ flexShrink: 0 }}>{item}</span>] : [<div key={`d${i}`} style={dot} />, <span key={item} style={{ flexShrink: 0 }}>{item}</span>]))}
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", marginTop: 16, fontFamily: "Red Hat Display", fontWeight: 900, fontSize: 64, lineHeight: 1.05, letterSpacing: -1.5, color: "#ffffff" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", marginTop: 16, fontFamily: "Red Hat Display", fontWeight: 900, fontSize: compact ? 54 : 64, lineHeight: 1.05, letterSpacing: -1.5, color: "#ffffff" }}>
               {["Africa", "Banking", "Cyber-AI", "&", "Resilience", "Summit"].map((w) => (
                 <span key={w} style={{ marginRight: 18, color: w === "Cyber-AI" ? "#28A1EF" : "#ffffff" }}>
                   {w}
                 </span>
               ))}
             </div>
-            <div style={{ display: "flex", marginTop: 20, fontFamily: "Red Hat Text", fontSize: 25, lineHeight: 1.4, color: "#C7D1E6" }}>
-              Banking, cybersecurity and AI leaders securing Africa&apos;s financial future.
+            <div style={{ display: "flex", marginTop: compact ? 14 : 20, fontFamily: "Red Hat Text", fontSize: compact ? 22 : 25, lineHeight: 1.4, color: "#C7D1E6" }}>
+              {subtitle}
             </div>
           </div>
 

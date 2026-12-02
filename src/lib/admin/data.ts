@@ -2,13 +2,15 @@ import "server-only";
 import type { Model } from "mongoose";
 import { connectDb } from "../db";
 import { defaultContent } from "../defaults";
-import type { SiteSettings } from "../types";
+import { mergeRegional } from "../content";
+import type { RegionSlug, RegionalSite, SiteSettings } from "../types";
 import type { CollectionConfig } from "./collections";
 import {
   AdvisorModel,
   EventModel,
   GalleryImageModel,
   PartnerModel,
+  RegionalSiteModel,
   SettingsModel,
   VideoModel,
 } from "@/models";
@@ -54,4 +56,11 @@ export async function getSettings(): Promise<SiteSettings> {
   void createdAt;
   void updatedAt;
   return JSON.parse(JSON.stringify({ ...defaultContent.settings, ...rest }));
+}
+
+/** The regional page as the form should show it: saved values over the starter content. */
+export async function getRegionalSiteForAdmin(slug: RegionSlug): Promise<RegionalSite> {
+  await connectDb();
+  const doc = await RegionalSiteModel.findOne({ slug }).lean();
+  return mergeRegional(slug, doc as Record<string, unknown> | null);
 }

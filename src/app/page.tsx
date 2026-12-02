@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import { SITE, partnerMailto } from "@/lib/site";
 import { StructuredData } from "@/components/site/StructuredData";
 import { About } from "@/components/site/About";
 import { Advisors } from "@/components/site/Advisors";
@@ -58,8 +58,9 @@ export default async function HomePage() {
           title={c.settings.heroTitle}
           subtitle={c.settings.heroSubtitle}
           images={c.settings.heroImages}
-          cities={cities}
-          contactEmail={c.settings.contactEmail}
+          eyebrow={cities}
+          primary={{ label: "Explore Our Events", href: "#events" }}
+          secondary={{ label: "Partner With Us", href: partnerMailto(c.settings.contactEmail) }}
         />
         <About
           title={c.settings.aboutTitle}

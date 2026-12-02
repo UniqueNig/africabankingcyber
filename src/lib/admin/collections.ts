@@ -14,7 +14,18 @@ export type FieldType =
   | "image"
   | "images"
   | "paragraphs"
-  | "links";
+  | "links"
+  /** One entry per line: a list of short strings. */
+  | "lines"
+  /** List of { title, text } cards. */
+  | "items"
+  /** List of { value, label } figures, e.g. "300+" / "Attendees". */
+  | "stats"
+  /** List of { title, items[] } groups. */
+  | "groups"
+  /** YouTube links or IDs, one per line. */
+  | "youtubeList"
+  | "boolean";
 
 export type Field = {
   name: string;
@@ -75,7 +86,7 @@ export const COLLECTIONS: CollectionConfig[] = [
       { name: "dateLabel", label: "Date (as shown on the site)", type: "text", placeholder: "June 10 – 11, 2027", help: "Leave empty to show “Date to be announced”." },
       { name: "startDate", label: "Start date (for Google)", type: "date", help: "Lets Google show the event in search results. Visitors see the text above." },
       { name: "endDate", label: "End date (for Google)", type: "date" },
-      { name: "websiteUrl", label: "Website link", type: "url", placeholder: "https://…" },
+      { name: "websiteUrl", label: "Website link", type: "text", placeholder: "/west-africa or https://…", help: "Where “View Website” and the header menu go. Use /west-africa, /south-africa or /east-africa for the regional pages on this site." },
       { name: "image", label: "Card image", type: "image", required: true, folder: "events" },
       { name: "logo", label: "Event logo", type: "image", folder: "events" },
     ],
@@ -226,3 +237,123 @@ export const SETTINGS_FIELDS: { section: string; fields: Field[] }[] = [
 export function getCollection(key: string) {
   return COLLECTIONS.find((c) => c.key === key);
 }
+
+/* ------------------------------------------------------------------ */
+/* Regional event websites                                             */
+/* ------------------------------------------------------------------ */
+
+export type FieldSection = { section: string; note?: string; fields: Field[] };
+
+export const REGION_PAGES = [
+  { slug: "west-africa", label: "West Africa" },
+  { slug: "south-africa", label: "South Africa" },
+  { slug: "east-africa", label: "East Africa" },
+] as const;
+
+const linesHelp = "One per line.";
+
+export const REGION_FIELDS: FieldSection[] = [
+  {
+    section: "Page & banner",
+    note: "The date, city and venue come from Dashboard → Events (the card with the same name), so they only need changing there.",
+    fields: [
+      { name: "published", label: "Show this page on the website", type: "boolean", help: "While off, the page address shows “page not found”. Turn on once the brief is filled in." },
+      { name: "edition", label: "Country / edition", type: "text", required: true, placeholder: "Nigeria", help: "Shown as “Nigeria Edition” in the banner." },
+      { name: "strapline", label: "Strapline", type: "textarea", required: true },
+      { name: "heroImages", label: "Banner images", type: "images", required: true, folder: "regions", help: "Landscape images, at least 1920px wide. Several images play as a slideshow." },
+      { name: "logo", label: "Logo for the banner circle", type: "image", required: true, folder: "regions", help: "White-text version, transparent background." },
+      { name: "tileLogo", label: "Logo for the header and footer", type: "image", required: true, folder: "regions", help: "Shown on a white tile." },
+    ],
+  },
+  {
+    section: "Event Overview",
+    fields: [
+      { name: "overviewTitle", label: "Heading", type: "text", required: true },
+      { name: "overviewParagraphs", label: "Paragraphs", type: "paragraphs" },
+    ],
+  },
+  {
+    section: "Key Strategic Focus Areas",
+    fields: [
+      { name: "focusTitle", label: "Heading", type: "text", required: true },
+      { name: "focusAreas", label: "Focus areas", type: "items" },
+      { name: "focusClosingTitle", label: "Closing statement — heading", type: "text", placeholder: "Future-Proofing Financial Services and Digital Trust" },
+      { name: "focusClosingText", label: "Closing statement — text", type: "textarea" },
+    ],
+  },
+  {
+    section: "Key Market Drivers",
+    fields: [
+      { name: "driversTitle", label: "Heading", type: "text", required: true },
+      { name: "drivers", label: "Market drivers", type: "items" },
+    ],
+  },
+  {
+    section: "Event in Numbers",
+    fields: [
+      { name: "numbersTitle", label: "Heading", type: "text", required: true },
+      { name: "numbers", label: "Figures", type: "stats", help: "The number counts up on screen. Write it as it should read, e.g. 300+ or 85%." },
+    ],
+  },
+  {
+    section: "What to Expect",
+    fields: [
+      { name: "expectTitle", label: "Heading", type: "text", required: true },
+      { name: "expect", label: "Items", type: "lines", help: linesHelp },
+    ],
+  },
+  {
+    section: "Who Should Attend",
+    fields: [
+      { name: "attendTitle", label: "Heading", type: "text", required: true },
+      { name: "attendOrganisations", label: "Senior decision makers from", type: "lines", help: linesHelp },
+      { name: "attendDesignations", label: "Target designations include", type: "lines", help: linesHelp },
+    ],
+  },
+  {
+    section: "Past Events",
+    fields: [
+      { name: "pastTitle", label: "Heading", type: "text", required: true, placeholder: "Past Events on AI" },
+      { name: "pastEventName", label: "Event name", type: "text", placeholder: "AI Forum Nigeria" },
+      { name: "pastImages", label: "Pictures", type: "images", folder: "regions" },
+      { name: "pastVideos", label: "Videos", type: "youtubeList", help: "YouTube links, one per line." },
+    ],
+  },
+  {
+    section: "Key Topics and Themes",
+    fields: [
+      { name: "topicsTitle", label: "Heading", type: "text", required: true },
+      { name: "topics", label: "Topics", type: "lines", help: linesHelp },
+    ],
+  },
+  {
+    section: "Who Should Sponsor",
+    fields: [
+      { name: "sponsorTitle", label: "Heading", type: "text", required: true },
+      { name: "sponsorIntro", label: "Introduction", type: "textarea" },
+      { name: "sponsorCategories", label: "Sponsor categories", type: "groups" },
+    ],
+  },
+  {
+    section: "Top Reasons to Get Involved",
+    fields: [
+      { name: "reasonsTitle", label: "Heading", type: "text", required: true },
+      { name: "reasons", label: "Reasons", type: "items" },
+    ],
+  },
+  {
+    section: "Contact Us",
+    note: "The email and phone number come from Site settings → Footer & contact.",
+    fields: [
+      { name: "contactTitle", label: "Heading", type: "text", required: true },
+      { name: "contactIntro", label: "Line under the heading", type: "text", required: true },
+    ],
+  },
+  {
+    section: "SEO (Google & link previews)",
+    fields: [
+      { name: "seoTitle", label: "Search title", type: "text", help: "Shown as the blue link in Google. Aim for under 60 characters. Leave empty for the default." },
+      { name: "seoDescription", label: "Search description", type: "textarea", help: "Aim for 120–160 characters. Leave empty to use the strapline." },
+    ],
+  },
+];

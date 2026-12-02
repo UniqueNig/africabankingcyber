@@ -89,3 +89,75 @@ export type SiteContent = {
   videos: Video[];
   testimonials: Video[];
 };
+
+/* ------------------------------------------------------------------ */
+/* Regional event websites (/west-africa, /south-africa, /east-africa) */
+/* ------------------------------------------------------------------ */
+
+export const REGION_SLUGS = ["west-africa", "south-africa", "east-africa"] as const;
+export type RegionSlug = (typeof REGION_SLUGS)[number];
+
+export type TitledText = { title: string; text: string };
+export type Stat = { value: string; label: string };
+export type ItemGroup = { title: string; items: string[] };
+
+/**
+ * One regional event website: the event's own brief, shown above the shared
+ * sections (partners → footer). Date, city and venue come from the matching
+ * Event card (same slug), so they are edited in one place.
+ */
+export type RegionalSite = {
+  slug: RegionSlug;
+  /** Off until the brief is filled in: the page then returns 404. */
+  published: boolean;
+  /** Country or edition name shown with the region, e.g. "Nigeria". */
+  edition: string;
+  strapline: string;
+  heroImages: string[];
+  /** Light (white-text) logo for the banner circle. */
+  logo: string;
+  /** Logo on a white tile, for the header and footer. */
+  tileLogo: string;
+
+  overviewTitle: string;
+  overviewParagraphs: string[];
+
+  focusTitle: string;
+  focusAreas: TitledText[];
+  focusClosingTitle?: string;
+  focusClosingText?: string;
+
+  driversTitle: string;
+  drivers: TitledText[];
+
+  numbersTitle: string;
+  numbers: Stat[];
+
+  expectTitle: string;
+  expect: string[];
+
+  attendTitle: string;
+  attendOrganisations: string[];
+  attendDesignations: string[];
+
+  pastTitle: string;
+  pastEventName?: string;
+  pastImages: string[];
+  pastVideos: string[];
+
+  topicsTitle: string;
+  topics: string[];
+
+  sponsorTitle: string;
+  sponsorIntro?: string;
+  sponsorCategories: ItemGroup[];
+
+  reasonsTitle: string;
+  reasons: TitledText[];
+
+  contactTitle: string;
+  contactIntro: string;
+
+  seoTitle?: string;
+  seoDescription?: string;
+};

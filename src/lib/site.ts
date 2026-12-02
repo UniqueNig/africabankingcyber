@@ -41,3 +41,19 @@ export function siteUrl(): URL {
 export function absoluteUrl(pathOrUrl: string) {
   return new URL(pathOrUrl, siteUrl()).toString();
 }
+
+/** Pre-filled email link for the "Partner With Us" buttons. */
+export function partnerMailto(email: string, about?: string) {
+  const subject = `Speaking / Partnership Inquiry${about ? ` – ${about}` : ""}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+}
+
+export type BrandLogo = { src: string; width: number; height: number; alt: string };
+
+/** Event logo on a white tile (header and footer). */
+export const MAIN_LOGO: BrandLogo = {
+  src: "/brand/logo-main.webp",
+  width: 764,
+  height: 400,
+  alt: SITE.name,
+};

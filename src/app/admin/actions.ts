@@ -6,11 +6,12 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSession, deleteSession, verifySession } from "@/lib/auth/dal";
-import { SETTINGS_FIELDS, getCollection } from "@/lib/admin/collections";
+import { REGION_FIELDS, SETTINGS_FIELDS, getCollection } from "@/lib/admin/collections";
 import { MODELS } from "@/lib/admin/data";
 import { CLOUDINARY_URL, schemaFor, toFieldErrors, type ActionResult } from "@/lib/admin/validation";
 import { connectDb } from "@/lib/db";
-import { AdminUserModel, SettingsModel } from "@/models";
+import { REGION_SLUGS, type RegionSlug } from "@/lib/types";
+import { AdminUserModel, RegionalSiteModel, SettingsModel } from "@/models";
 
 /* ------------------------------------------------------------------ */
 /* Auth                                                                */
@@ -64,6 +65,8 @@ export async function logout() {
 
 function refresh(key: string) {
   revalidatePath("/");
+  // Events feed the regional pages' date and venue; partners, gallery and videos are shared.
+  for (const slug of REGION_SLUGS) revalidatePath(`/${slug}`);
   revalidatePath("/admin");
   revalidatePath(`/admin/${key}`);
 }
@@ -172,6 +175,31 @@ export async function saveSettings(data: unknown): Promise<ActionResult> {
   const unset = Object.fromEntries(fields.filter((f) => parsed.data[f.name] === undefined).map((f) => [f.name, 1 as const]));
   await SettingsModel.updateOne({ key: "site" }, updateDoc({ key: "site", ...parsed.data }, unset), { upsert: true });
   revalidatePath("/");
+  for (const slug of REGION_SLUGS) revalidatePath(`/${slug}`);
   revalidatePath("/admin/settings");
   return { ok: true, message: "Settings saved." };
+}
+
+/* ------------------------------------------------------------------ */
+/* Regional websites                                                   */
+/* ------------------------------------------------------------------ */
+
+export async function saveRegionalSite(slug: string, data: unknown): Promise<ActionResult> {
+  await verifySession();
+  if (!(REGION_SLUGS as readonly string[]).includes(slug)) return { ok: false, message: "Unknown page." };
+  const region = slug as RegionSlug;
+  const fields = REGION_FIELDS.flatMap((s) => s.fields);
+  const parsed = schemaFor(fields).safeParse(data);
+  if (!parsed.success) return { ok: false, fieldErrors: toFieldErrors(parsed.error), message: "Please fix the highlighted fields." };
+
+  await connectDb();
+  // Store every field, empty ones as null, so a cleared field stays cleared
+  // instead of falling back to the starter text.
+  const doc = Object.fromEntries(fields.map((f) => [f.name, parsed.data[f.name] ?? null]));
+  await RegionalSiteModel.updateOne({ slug: region }, { $set: { slug: region, ...doc } }, { upsert: true });
+
+  revalidatePath(`/${region}`);
+  revalidatePath("/sitemap.xml");
+  revalidatePath(`/admin/sites/${slug}`);
+  return { ok: true, message: "Page saved." };
 }

@@ -52,6 +52,45 @@ export function FieldInput({ field, value, error, onChange }: Props) {
     case "links":
       control = <LinksInput value={(value as { label: string; url: string }[]) ?? []} onChange={onChange} />;
       break;
+    case "lines":
+    case "youtubeList":
+      control = <LinesInput {...common} value={(value as string[]) ?? []} onChange={onChange} placeholder={field.type === "youtubeList" ? "https://youtu.be/…" : undefined} />;
+      break;
+    case "items":
+      control = (
+        <PairsInput
+          value={(value as Record<string, string>[]) ?? []}
+          onChange={onChange}
+          keys={["title", "text"]}
+          labels={["Heading", "Text"]}
+          multiline
+          addLabel="Add card"
+        />
+      );
+      break;
+    case "stats":
+      control = (
+        <PairsInput
+          value={(value as Record<string, string>[]) ?? []}
+          onChange={onChange}
+          keys={["value", "label"]}
+          labels={["Number (e.g. 300+)", "Label (e.g. Attendees)"]}
+          addLabel="Add figure"
+        />
+      );
+      break;
+    case "groups":
+      control = <GroupsInput value={(value as { title: string; items: string[] }[]) ?? []} onChange={onChange} />;
+      break;
+    case "boolean":
+      control = (
+        <label className="inline-flex cursor-pointer items-center gap-3">
+          <input {...common} type="checkbox" className="peer sr-only" checked={Boolean(value)} onChange={(e) => onChange(e.target.checked)} />
+          <span className="relative h-6 w-11 rounded-full bg-white/15 transition peer-checked:bg-cyber peer-focus-visible:ring-2 peer-focus-visible:ring-cyber/50 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-5" />
+          <span className="text-sm text-text-2">{value ? "On" : "Off"}</span>
+        </label>
+      );
+      break;
     default:
       control = (
         <input
@@ -275,6 +314,102 @@ function LinksInput({
         </div>
       ))}
       <AddButton onClick={() => onChange([...value, { label: "", url: "" }])}>Add link</AddButton>
+    </div>
+  );
+}
+
+/** A list edited as one textarea, one entry per line. Blank lines are dropped on save. */
+function LinesInput({
+  value,
+  onChange,
+  placeholder,
+  ...rest
+}: {
+  value: string[];
+  onChange: (v: string[]) => void;
+  placeholder?: string;
+  id?: string;
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
+}) {
+  const count = value.filter((x) => x.trim()).length;
+  return (
+    <div>
+      <textarea
+        {...rest}
+        rows={Math.min(14, Math.max(4, value.length + 1))}
+        className={`${inputClass} font-mono text-[13px] leading-6`}
+        placeholder={placeholder}
+        value={value.join("\n")}
+        onChange={(e) => onChange(e.target.value.split("\n"))}
+      />
+      <p className="mt-1 text-right text-xs text-text-3">{count} {count === 1 ? "entry" : "entries"}</p>
+    </div>
+  );
+}
+
+/** List of two-field cards: { title, text } or { value, label }. */
+function PairsInput({
+  value,
+  onChange,
+  keys,
+  labels,
+  multiline = false,
+  addLabel,
+}: {
+  value: Record<string, string>[];
+  onChange: (v: Record<string, string>[]) => void;
+  keys: [string, string];
+  labels: [string, string];
+  multiline?: boolean;
+  addLabel: string;
+}) {
+  const [a, b] = keys;
+  const set = (i: number, key: string, v: string) => onChange(value.map((x, j) => (j === i ? { ...x, [key]: v } : x)));
+  return (
+    <div className="space-y-3">
+      {value.map((item, i) => (
+        <div key={i} className="flex gap-3 rounded-xl border border-white/10 p-3">
+          <span className="pt-2.5 font-tech text-xs text-text-3">{String(i + 1).padStart(2, "0")}</span>
+          <div className={multiline ? "flex-1 space-y-2" : "grid flex-1 gap-2 sm:grid-cols-[10rem_1fr]"}>
+            <input className={inputClass} aria-label={`${labels[0]} ${i + 1}`} placeholder={labels[0]} value={item[a] ?? ""} onChange={(e) => set(i, a, e.target.value)} />
+            {multiline ? (
+              <textarea rows={3} className={inputClass} aria-label={`${labels[1]} ${i + 1}`} placeholder={labels[1]} value={item[b] ?? ""} onChange={(e) => set(i, b, e.target.value)} />
+            ) : (
+              <input className={inputClass} aria-label={`${labels[1]} ${i + 1}`} placeholder={labels[1]} value={item[b] ?? ""} onChange={(e) => set(i, b, e.target.value)} />
+            )}
+          </div>
+          <ListControls index={i} length={value.length} onMove={(x, y) => onChange(move(value, x, y))} onRemove={() => onChange(value.filter((_, j) => j !== i))} />
+        </div>
+      ))}
+      <AddButton onClick={() => onChange([...value, { [a]: "", [b]: "" }])}>{addLabel}</AddButton>
+    </div>
+  );
+}
+
+/** List of named groups, each with a one-per-line list of entries. */
+function GroupsInput({
+  value,
+  onChange,
+}: {
+  value: { title: string; items: string[] }[];
+  onChange: (v: { title: string; items: string[] }[]) => void;
+}) {
+  const set = (i: number, patch: Partial<{ title: string; items: string[] }>) =>
+    onChange(value.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <div className="space-y-3">
+      {value.map((g, i) => (
+        <div key={i} className="flex gap-3 rounded-xl border border-white/10 p-3">
+          <span className="pt-2.5 font-tech text-xs text-text-3">{String(i + 1).padStart(2, "0")}</span>
+          <div className="flex-1 space-y-2">
+            <input className={inputClass} aria-label={`Category ${i + 1} name`} placeholder="Category name" value={g.title} onChange={(e) => set(i, { title: e.target.value })} />
+            <LinesInput value={g.items} onChange={(items) => set(i, { items })} placeholder="One entry per line" aria-describedby={undefined} />
+          </div>
+          <ListControls index={i} length={value.length} onMove={(x, y) => onChange(move(value, x, y))} onRemove={() => onChange(value.filter((_, j) => j !== i))} />
+        </div>
+      ))}
+      <AddButton onClick={() => onChange([...value, { title: "", items: [] }])}>Add category</AddButton>
     </div>
   );
 }

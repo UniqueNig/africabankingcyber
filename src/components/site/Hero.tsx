@@ -1,24 +1,48 @@
 "use client";
 
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { NetworkCanvas } from "../ui/NetworkCanvas";
 import { HeroEmblem } from "./HeroEmblem";
 
+type Cta = { label: string; href: string };
+
 type Props = {
   title: string;
   subtitle: string;
   images: string[];
-  cities: string[];
-  contactEmail: string;
+  /** Small line above the title, e.g. the host cities. */
+  eyebrow: string[];
+  primary: Cta;
+  secondary: Cta;
+  /** Date and place rows under the subtitle (regional pages). */
+  date?: string;
+  place?: string;
+  /** Logo inside the banner circle. */
+  emblemLogo?: string;
+  /** Target of the "Scroll" cue. */
+  scrollTo?: { href: string; label: string };
 };
+
+const linkTarget = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 const SLIDE_MS = 8000;
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
+export function Hero({
+  title,
+  subtitle,
+  images,
+  eyebrow,
+  primary,
+  secondary,
+  date,
+  place,
+  emblemLogo = "/brand/logo-main-light.webp",
+  scrollTo = { href: "#about", label: "Scroll to About the Summit" },
+}: Props) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -64,7 +88,7 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
               className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-2 font-tech text-[11px] font-semibold tracking-[0.16em] text-cyber-2 uppercase sm:gap-x-3 sm:text-sm sm:tracking-[0.25em]"
             >
               <span className="hidden h-px w-10 bg-cyber sm:block" />
-              {cities.map((c, i) => (
+              {eyebrow.map((c, i) => (
                 <span key={c} className="flex items-center gap-2 sm:gap-3">
                   {i > 0 && <span className="size-1 rounded-full bg-gold" />}
                   {c}
@@ -90,6 +114,32 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
               {subtitle}
             </motion.p>
 
+            {(date || place) && (
+              <motion.ul
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.32, ease }}
+                className="mt-7 space-y-3"
+              >
+                {date && (
+                  <li className="flex items-center gap-4 font-display text-xl font-extrabold text-white sm:text-2xl">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-cyber/50 bg-ink-1/50 text-cyber-2 shadow-[0_0_20px_-4px_rgb(40_161_239/0.7)]">
+                      <CalendarDays className="size-5" />
+                    </span>
+                    {date}
+                  </li>
+                )}
+                {place && (
+                  <li className="flex items-center gap-4 font-tech text-sm font-semibold tracking-[0.2em] text-text-2 uppercase sm:text-base">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-cyber/50 bg-ink-1/50 text-cyber-2 shadow-[0_0_20px_-4px_rgb(40_161_239/0.7)]">
+                      <MapPin className="size-5" />
+                    </span>
+                    {place}
+                  </li>
+                )}
+              </motion.ul>
+            )}
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -97,17 +147,19 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
               className="pointer-events-auto mt-9 flex flex-wrap gap-3"
             >
               <a
-                href="#events"
+                href={primary.href}
+                {...linkTarget(primary.href)}
                 className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-cyber to-royal px-7 py-3.5 font-display font-bold text-white shadow-[0_10px_40px_-10px_rgb(40_161_239/0.9)] transition hover:shadow-[0_10px_50px_-6px_rgb(40_161_239/1)]"
               >
-                Explore Our Events
+                {primary.label}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </a>
               <a
-                href={`mailto:${contactEmail}?subject=Speaking%20%2F%20Partnership%20Inquiry`}
+                href={secondary.href}
+                {...linkTarget(secondary.href)}
                 className="inline-flex items-center gap-2 rounded-full border border-rule-2 bg-ink-1/40 px-7 py-3.5 font-display font-bold text-white backdrop-blur-md transition hover:border-cyber hover:text-cyber-2"
               >
-                Partner With Us
+                {secondary.label}
               </a>
             </motion.div>
           </div>
@@ -119,7 +171,7 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
             transition={{ duration: 1.4, delay: 0.2, ease }}
             className="hidden lg:block"
           >
-            <HeroEmblem logo="/brand/logo-light.webp" />
+            <HeroEmblem logo={emblemLogo} />
           </motion.div>
         </div>
       </div>
@@ -151,8 +203,8 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
       )}
 
       <a
-        href="#about"
-        aria-label="Scroll to About the Summit"
+        href={scrollTo.href}
+        aria-label={scrollTo.label}
         className="absolute bottom-7 left-1/2 z-[5] hidden -translate-x-1/2 flex-col items-center gap-2 font-tech text-[10px] tracking-[0.3em] text-text-3 uppercase sm:flex"
       >
         Scroll

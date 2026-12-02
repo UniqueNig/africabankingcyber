@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { MAIN_LOGO, type BrandLogo } from "@/lib/site";
 
-export type NavItem = { label: string; href: string; external?: boolean };
+/** `back`: a "return to the main site" link, styled apart from the section links. */
+export type NavItem = { label: string; href: string; external?: boolean; back?: boolean };
 
-export function Header({ items }: { items: NavItem[] }) {
+export function Header({ items, logo = MAIN_LOGO, homeHref = "/" }: { items: NavItem[]; logo?: BrandLogo; homeHref?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -38,13 +40,13 @@ export function Header({ items }: { items: NavItem[] }) {
       }`}
     >
       <div className="container-site flex items-center justify-between gap-6">
-        <Link href="/" aria-label="Africa Banking Cyber-AI & Resilience Summit — home" className="shrink-0">
+        <Link href={homeHref} aria-label={`${logo.alt} — home`} className="shrink-0">
           <span className="block rounded-xl bg-white px-2.5 py-1.5 shadow-[0_0_30px_-8px_rgb(40_161_239/0.7)] transition hover:shadow-[0_0_36px_-4px_rgb(40_161_239/0.9)]">
             <Image
-              src="/brand/logo-main.webp"
-              alt="Africa Banking Cyber-AI & Resilience Summit"
-              width={764}
-              height={400}
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
               preload
               className={`w-auto transition-all duration-500 ${scrolled ? "h-10" : "h-12 lg:h-14"}`}
             />
@@ -58,8 +60,13 @@ export function Header({ items }: { items: NavItem[] }) {
                 <a
                   href={item.href}
                   {...linkProps(item)}
-                  className="group relative block px-3.5 py-2 font-display text-[15px] font-semibold text-text-2 transition-colors hover:text-white"
+                  className={
+                    item.back
+                      ? "ml-3 inline-flex items-center gap-2 rounded-full border border-rule-2 px-4 py-2 font-display text-sm font-semibold text-text-2 transition hover:border-cyber hover:text-white"
+                      : "group relative block px-3.5 py-2 font-display text-[15px] font-semibold text-text-2 transition-colors hover:text-white"
+                  }
                 >
+                  {item.back && <ArrowLeft className="size-4" />}
                   {item.label}
                   <span className="absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-linear-to-r from-cyber to-teal transition-transform duration-500 ease-cyber group-hover:scale-x-100" />
                 </a>
@@ -106,8 +113,11 @@ export function Header({ items }: { items: NavItem[] }) {
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-between border-b border-rule py-4 font-display text-xl font-bold text-white"
               >
-                {item.label}
-                <span className="font-tech text-xs text-cyber">0{i + 1}</span>
+                <span className="flex items-center gap-3">
+                  {item.back && <ArrowLeft className="size-5 text-cyber" />}
+                  {item.label}
+                </span>
+                <span className="font-tech text-xs text-cyber">{String(i + 1).padStart(2, "0")}</span>
               </a>
             </li>
           ))}

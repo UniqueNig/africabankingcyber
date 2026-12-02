@@ -10,7 +10,8 @@
     "seed": "tsx scripts/seed.ts",
     "optimize-assets": "node scripts/optimize-assets.mjs",
     "create-admin": "tsx scripts/create-admin.ts",
-    "brand-assets": "node scripts/generate-brand-assets.mjs"
+    "brand-assets": "node scripts/generate-brand-assets.mjs",
+    "light-logos": "node scripts/make-light-logos.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

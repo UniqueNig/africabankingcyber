@@ -4,11 +4,13 @@ import { config } from "dotenv";
 config({ path: [".env.local", ".env"], quiet: true });
 import mongoose from "mongoose";
 import { defaultContent as c } from "../src/lib/defaults";
+import { regionDefaults } from "../src/content/regions";
 import {
   AdvisorModel,
   EventModel,
   GalleryImageModel,
   PartnerModel,
+  RegionalSiteModel,
   SettingsModel,
   VideoModel,
 } from "../src/models";
@@ -32,6 +34,9 @@ async function main() {
   await PartnerModel.insertMany([...c.partners, ...c.mediaPartners]);
   await GalleryImageModel.insertMany(c.gallery);
   await VideoModel.insertMany([...c.videos, ...c.testimonials]);
+  for (const site of Object.values(regionDefaults)) {
+    await RegionalSiteModel.findOneAndUpdate({ slug: site.slug }, site, { upsert: true });
+  }
 
   console.log("Seeded MongoDB with starter content.");
   await mongoose.disconnect();

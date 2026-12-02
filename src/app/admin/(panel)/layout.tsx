@@ -1,5 +1,5 @@
 import { verifySession } from "@/lib/auth/dal";
-import { COLLECTIONS } from "@/lib/admin/collections";
+import { COLLECTIONS, REGION_PAGES } from "@/lib/admin/collections";
 import { Sidebar } from "@/components/admin/Sidebar";
 import { ToastProvider } from "@/components/admin/Toast";
 
@@ -8,6 +8,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const nav = [
     { href: "/admin", label: "Overview" },
     { href: "/admin/settings", label: "Site settings" },
+    ...REGION_PAGES.map((p) => ({ href: `/admin/sites/${p.slug}`, label: `${p.label} website` })),
     ...COLLECTIONS.map((c) => ({ href: `/admin/${c.key}`, label: c.label })),
   ];
 

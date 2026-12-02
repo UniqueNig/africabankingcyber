@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
+import { MAIN_LOGO, type BrandLogo } from "@/lib/site";
 import { SocialIcons } from "./SocialIcons";
 import { SectionBackdrop } from "../ui/SectionBackdrop";
 
-export function Footer({ settings }: { settings: SiteSettings }) {
+export function Footer({ settings, logo = MAIN_LOGO }: { settings: SiteSettings; logo?: BrandLogo }) {
   const tel = settings.contactPhone.replace(/[^\d+]/g, "");
   return (
     <footer id="contact" className="relative isolate overflow-hidden border-t border-rule pt-20 pb-8">
@@ -15,7 +16,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
         {/* Event logo */}
         <div className="flex flex-col items-center md:items-start">
           <span className="rounded-2xl bg-white p-3">
-            <Image src="/brand/logo-main.webp" alt="Africa Banking Cyber-AI & Resilience Summit" width={764} height={400} className="h-24 w-auto" />
+            <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="h-24 w-auto" />
           </span>
         </div>
 

@@ -90,4 +90,9 @@ await fs.writeFile(out("public/icons/icon-maskable-512.png"), await tile(mark, 5
 await sharp(LOGO).resize({ height: 240 }).png().toFile(out("src/assets/og/logo.png"));
 await sharp(mark).resize(360, 360, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(out("src/assets/og/emblem.png"));
 
+// Regional logos for the regional pages' link previews
+for (const [slug, file] of [["west-africa", "logo-nigeria"], ["south-africa", "logo-south-africa"], ["east-africa", "logo-kenya"]]) {
+  await sharp(path.join(root, "public/brand", `${file}.webp`)).resize({ height: 240 }).png().toFile(out(`src/assets/og/logo-${slug}.png`));
+}
+
 console.log("Brand assets written: favicon.ico, icon.png, apple-icon.png, public/icons/*, src/assets/og/*");

@@ -30,6 +30,23 @@ The client's team edits the site at `/admin`, with no developer needed. The dash
 
 In each list you can add, edit, delete and reorder items. In the Gallery you can upload many photos at once. For videos, paste any YouTube link and the dashboard extracts the video ID. Saved changes appear on the public site straight away.
 
+### Regional event websites
+
+Each regional summit has its own page on the same domain:
+
+| Page | Folder | Content |
+| --- | --- | --- |
+| `/west-africa` (Nigeria edition) | `src/app/west-africa/` | `src/content/regions/west-africa.ts` |
+| `/south-africa` | `src/app/south-africa/` | `src/content/regions/south-africa.ts` |
+| `/east-africa` | `src/app/east-africa/` | `src/content/regions/east-africa.ts` |
+
+The top of each page is that event's brief: overview, focus areas, market drivers, numbers, what to expect, who should attend, past events, key topics, who should sponsor, reasons to get involved and contact. Below that, the page repeats the main site from Past Event Partners down to the footer. The sections live in `src/components/regional/`.
+
+- **Editing:** Dashboard → *West Africa website* (and the same for South and East). The files in `src/content/regions/` are starter content only; once a page is saved in the dashboard, the database copy is used.
+- **Date, city and venue** come from that region's card in Dashboard → Events, so they're edited in one place. Set the card's *Website link* to `/west-africa` (and so on) so "View Website" and the header menu open the page.
+- **Hidden until ready:** a page shows "page not found" until *Show this page on the website* is switched on. South and East Africa are hidden until their briefs arrive.
+- **Banner logos:** the circle uses a light version of each logo (`public/brand/*-light.webp`), made by `npm run light-logos`. Replace them with the client's white logos when those arrive.
+
 ### Setup
 
 1. Add these to `.env.local` (see `.env.example`):
