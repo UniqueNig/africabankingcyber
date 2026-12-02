@@ -29,6 +29,7 @@ export function Header({ items }: { items: NavItem[] }) {
     item.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open
@@ -78,17 +79,21 @@ export function Header({ items }: { items: NavItem[] }) {
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
+    </header>
 
-      {/* Mobile menu */}
+      {/*
+        Mobile menu. Kept outside <header>: the header's backdrop-blur makes it the
+        containing block for fixed children, which clipped the menu's background.
+      */}
       <div
         id="mobile-menu"
-        className={`fixed inset-x-0 bottom-0 bg-ink-1/97 backdrop-blur-xl transition-all duration-500 ease-cyber lg:hidden ${
+        className={`fixed inset-0 z-40 overflow-y-auto bg-ink-0 pt-24 pb-10 transition-all duration-500 ease-cyber lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
-        style={{ top: scrolled ? 66 : 82 }}
       >
-        <div className="bg-cyber-grid absolute inset-0 opacity-60" aria-hidden />
-        <ul className="container-site relative flex flex-col gap-1 pt-8">
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(600px 500px at 90% 10%, rgb(8 56 159 / 0.45), transparent 70%)" }} />
+        <div aria-hidden className="bg-cyber-grid pointer-events-none absolute inset-0 opacity-70" />
+        <ul className="container-site relative flex flex-col gap-1 pt-4">
           {items.map((item, i) => (
             <li
               key={item.label}
@@ -108,6 +113,6 @@ export function Header({ items }: { items: NavItem[] }) {
           ))}
         </ul>
       </div>
-    </header>
+    </>
   );
 }

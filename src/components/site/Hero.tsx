@@ -62,11 +62,11 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease }}
-              className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-tech text-xs font-semibold tracking-[0.25em] text-cyber-2 uppercase sm:text-sm"
+              className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-2 font-tech text-[11px] font-semibold tracking-[0.16em] text-cyber-2 uppercase sm:gap-x-3 sm:text-sm sm:tracking-[0.25em]"
             >
-              <span className="h-px w-10 bg-cyber" />
+              <span className="hidden h-px w-10 bg-cyber sm:block" />
               {cities.map((c, i) => (
-                <span key={c} className="flex items-center gap-3">
+                <span key={c} className="flex items-center gap-2 sm:gap-3">
                   {i > 0 && <span className="size-1 rounded-full bg-gold" />}
                   {c}
                 </span>
