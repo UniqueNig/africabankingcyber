@@ -197,16 +197,18 @@ export function EventNumbers({ title, stats }: { title: string; stats: Stat[] })
       <OrbitRings className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[min(110vw,900px)] -translate-x-1/2 -translate-y-1/2 opacity-60" />
       <div className="container-site relative">
         <SectionHeading id="numbers-title" kicker="At a Glance" title={title} />
-        <ul className="mt-14 flex flex-wrap justify-center gap-5">
+        <ul className="mt-14 flex flex-wrap justify-center gap-3 sm:gap-5">
           {stats.map((s, i) => (
-            <li key={i} className="w-[calc(50%-0.625rem)] sm:w-[calc(33.333%-0.84rem)] lg:w-[calc(25%-0.94rem)]">
+            <li key={i} className="w-full min-[340px]:w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.84rem)] lg:w-[calc(25%-0.94rem)]">
               <Reveal delay={(i % 4) * 0.08} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-2xl panel p-6 text-center transition duration-500 hover:border-cyber/60">
+                <div className="group relative h-full overflow-hidden rounded-2xl panel px-3 py-6 text-center transition duration-500 hover:border-cyber/60 sm:p-6">
                   <span className="absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-cyber to-transparent opacity-60" />
-                  <p className="font-display text-4xl font-black text-gradient-cyber sm:text-5xl">
+                  <p className="font-display text-3xl font-black whitespace-nowrap text-gradient-cyber sm:text-5xl">
                     <CountUp value={s.value} />
                   </p>
-                  <p className="mt-2 font-tech text-xs font-semibold tracking-[0.15em] text-text-2 uppercase sm:text-sm">{s.label}</p>
+                  <p className="mt-2 font-tech text-[0.6875rem] leading-snug font-semibold tracking-[0.06em] wrap-break-word hyphens-auto text-text-2 uppercase sm:text-sm sm:tracking-[0.15em]">
+                    {s.label}
+                  </p>
                 </div>
               </Reveal>
             </li>
