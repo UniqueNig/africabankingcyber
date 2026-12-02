@@ -95,7 +95,7 @@ export const COLLECTIONS: CollectionConfig[] = [
     key: "advisors",
     label: "Global Advisors",
     singular: "Advisor",
-    description: "People shown in the Global Advisors section.",
+    description: "People shown in the Global Advisors section. The section stays hidden on the website until at least one advisor is added.",
     model: "Advisor",
     titleField: "name",
     subtitleField: "organization",
