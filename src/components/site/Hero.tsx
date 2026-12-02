@@ -3,8 +3,9 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { CompareImage } from "../ui/CompareImage";
+import Image from "next/image";
 import { NetworkCanvas } from "../ui/NetworkCanvas";
+import { HeroEmblem } from "./HeroEmblem";
 
 type Props = {
   title: string;
@@ -28,22 +29,20 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
 
   return (
     <section aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink-0">
-      {/* Slides: each is a photo / cyber-scan comparison */}
+      {/* Slides */}
       {images.map((src, i) => (
         <div
           key={src}
           className={`absolute inset-0 transition-opacity duration-[1400ms] ease-cyber ${i === index ? "z-[1] opacity-100" : "z-0 opacity-0"}`}
           aria-hidden={i !== index}
         >
-          <CompareImage
+          <Image
             src={src}
             alt="Cyber security operations centre"
+            fill
             sizes="100vw"
             preload={i === 0}
-            autoSweep={i === index}
-            initial={58}
-            handleSize="lg"
-            className={`size-full ${i === index ? "scale-100" : "scale-105"} transition-transform duration-[8000ms] ease-linear`}
+            className={`object-cover ${i === index ? "scale-100" : "scale-105"} transition-transform duration-[8000ms] ease-linear`}
           />
         </div>
       ))}
@@ -56,7 +55,7 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
 
       {/* Copy */}
       <div className="pointer-events-none relative z-[4] w-full pt-36 pb-20 sm:pb-24">
-        <div className="container-site">
+        <div className="container-site lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-16 xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-24">
           <div className="max-w-3xl">
             <motion.p
               initial={{ opacity: 0, y: 16 }}
@@ -112,6 +111,16 @@ export function Hero({ title, subtitle, images, cities, contactEmail }: Props) {
               </a>
             </motion.div>
           </div>
+
+          {/* Emblem circle (desktop) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, delay: 0.2, ease }}
+            className="hidden lg:block"
+          >
+            <HeroEmblem logo="/brand/logo-light.webp" />
+          </motion.div>
         </div>
       </div>
 
@@ -161,7 +170,7 @@ function renderTitle(title: string) {
   return (
     <>
       {title.slice(0, at)}
-      <span className="text-gradient-cyber">{key}</span>
+      <span className="text-gradient-cyber whitespace-nowrap">{key}</span>
       {title.slice(at + key.length)}
     </>
   );
