@@ -10,6 +10,7 @@ import { MediaPartners, PastPartners } from "@/components/site/Partners";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Videos } from "@/components/site/Videos";
 import { VideoModalProvider } from "@/components/ui/VideoModal";
+import { BackToTop } from "@/components/ui/BackToTop";
 
 // Re-read content from MongoDB at most every 5 minutes.
 export const revalidate = 300;
@@ -56,6 +57,7 @@ export default async function HomePage() {
         <Testimonials items={c.testimonials} background={c.settings.testimonialsBg} />
       </main>
       <Footer settings={c.settings} />
+      <BackToTop />
     </VideoModalProvider>
   );
 }
