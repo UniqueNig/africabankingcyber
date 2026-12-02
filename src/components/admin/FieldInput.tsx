@@ -56,7 +56,7 @@ export function FieldInput({ field, value, error, onChange }: Props) {
       control = (
         <input
           {...common}
-          type={field.type === "url" ? "url" : field.type === "email" ? "email" : field.type === "number" ? "number" : "text"}
+          type={field.type === "url" ? "url" : field.type === "email" ? "email" : field.type === "number" ? "number" : field.type === "date" ? "date" : "text"}
           className={inputClass}
           placeholder={field.placeholder}
           value={String(value ?? "")}

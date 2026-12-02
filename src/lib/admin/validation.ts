@@ -37,6 +37,9 @@ function fieldSchema(f: Field): z.ZodType {
     case "number":
       s = z.coerce.number();
       break;
+    case "date":
+      s = z.iso.date("Pick a valid date.");
+      break;
     case "select":
       s = z.enum((f.options ?? []).map((o) => o.value) as [string, ...string[]]);
       break;

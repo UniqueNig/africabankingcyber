@@ -9,6 +9,7 @@ export type FieldType =
   | "url"
   | "email"
   | "number"
+  | "date"
   | "select"
   | "image"
   | "images"
@@ -71,7 +72,9 @@ export const COLLECTIONS: CollectionConfig[] = [
       { name: "city", label: "City", type: "text", required: true },
       { name: "country", label: "Country", type: "text", required: true },
       { name: "venue", label: "Venue", type: "text", placeholder: "Eko Hotel & Suites" },
-      { name: "dateLabel", label: "Date", type: "text", placeholder: "June 10 – 11, 2027", help: "Leave empty to show “Date to be announced”." },
+      { name: "dateLabel", label: "Date (as shown on the site)", type: "text", placeholder: "June 10 – 11, 2027", help: "Leave empty to show “Date to be announced”." },
+      { name: "startDate", label: "Start date (for Google)", type: "date", help: "Lets Google show the event in search results. Visitors see the text above." },
+      { name: "endDate", label: "End date (for Google)", type: "date" },
       { name: "websiteUrl", label: "Website link", type: "url", placeholder: "https://…" },
       { name: "image", label: "Card image", type: "image", required: true, folder: "events" },
       { name: "logo", label: "Event logo", type: "image", folder: "events" },
@@ -189,6 +192,13 @@ export const SETTINGS_FIELDS: { section: string; fields: Field[] }[] = [
       { name: "aboutTitle", label: "Heading", type: "text", required: true },
       { name: "aboutParagraphs", label: "Paragraphs", type: "paragraphs", required: true },
       { name: "aboutImage", label: "Image", type: "image", required: true, folder: "about" },
+    ],
+  },
+  {
+    section: "SEO (Google & link previews)",
+    fields: [
+      { name: "seoTitle", label: "Search title", type: "text", placeholder: "Africa Banking Cyber-AI & Resilience Summit", help: "Shown as the blue link in Google. Aim for under 60 characters. Leave empty for the default." },
+      { name: "seoDescription", label: "Search description", type: "textarea", help: "Shown under the link in Google and in link previews. Aim for 120–160 characters. Leave empty for the default." },
     ],
   },
   {

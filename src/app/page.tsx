@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/content";
+import { SITE } from "@/lib/site";
+import { StructuredData } from "@/components/site/StructuredData";
 import { About } from "@/components/site/About";
 import { Advisors } from "@/components/site/Advisors";
 import { Events } from "@/components/site/Events";
@@ -14,6 +17,21 @@ import { BackToTop } from "@/components/ui/BackToTop";
 
 // Re-read content from MongoDB at most every 5 minutes.
 export const revalidate = 300;
+
+/** Title/description from Dashboard > Site settings > SEO, falling back to the defaults. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getSiteContent();
+  const title = settings.seoTitle || SITE.name;
+  const description = settings.seoDescription || SITE.description;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: "/" },
+    // openGraph/twitter replace the layout's objects, so repeat the shared fields.
+    openGraph: { type: "website", siteName: SITE.name, locale: SITE.locale, url: "/", title, description },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export default async function HomePage() {
   const c = await getSiteContent();
@@ -33,6 +51,7 @@ export default async function HomePage() {
 
   return (
     <VideoModalProvider>
+      <StructuredData content={c} />
       <Header items={nav} />
       <main>
         <Hero

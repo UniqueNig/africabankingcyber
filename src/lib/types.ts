@@ -8,6 +8,9 @@ export type SummitEvent = {
   venue?: string;
   /** Free text so the client can write "June 10 – 11, 2027" or "Q3 2027". */
   dateLabel?: string;
+  /** YYYY-MM-DD, for Google event results (structured data). */
+  startDate?: string;
+  endDate?: string;
   websiteUrl?: string;
   image: string;
   logo?: string;
@@ -65,6 +68,9 @@ export type SiteSettings = {
   testimonialsBg: string;
   contactEmail: string;
   contactPhone: string;
+  /** Search result title/description for the home page (optional overrides). */
+  seoTitle?: string;
+  seoDescription?: string;
   organizerName: string;
   organizerLogo?: string;
   /** Footer icons always show; each becomes a link once its URL is set. */

@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { connectDb, isDbConfigured } from "./db";
 import { defaultContent } from "./defaults";
 import type { SiteContent } from "./types";
@@ -22,7 +23,8 @@ function plain<T>(docs: unknown): T {
   );
 }
 
-export async function getSiteContent(): Promise<SiteContent> {
+/** Cached per request, so metadata and the page share one database read. */
+export const getSiteContent = cache(async function getSiteContent(): Promise<SiteContent> {
   if (!isDbConfigured()) return defaultContent;
 
   try {
@@ -52,4 +54,4 @@ export async function getSiteContent(): Promise<SiteContent> {
     console.error("[content] falling back to defaults:", err);
     return defaultContent;
   }
-}
+});

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import { SITE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const display = Red_Hat_Display({
@@ -18,42 +19,41 @@ const tech = Chakra_Petch({
   variable: "--font-chakra-petch",
 });
 
-const title = "Africa Banking Cyber-AI & Resilience Summit";
-const description =
-  "A regional summit series in Lagos, Johannesburg and Nairobi for Africa's banking, cybersecurity, AI and resilience leaders. Organised by OLAK Events.";
-
-/**
- * Base URL for social share links. Accepts "example.com" or "https://example.com";
- * on Vercel falls back to the project's production domain.
- */
-function siteUrl() {
-  const raw =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
-    "localhost:3000";
-  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `${raw.startsWith("localhost") ? "http" : "https"}://${raw}`;
-  try {
-    return new URL(withProtocol);
-  } catch {
-    return new URL("http://localhost:3000");
-  }
-}
-
+// Defaults for every page. The home page refines title/description from
+// Dashboard > Site settings > SEO. Icons and the share image come from the
+// file conventions in this folder (favicon.ico, icon.png, apple-icon.png,
+// opengraph-image.tsx, twitter-image.tsx) and manifest.ts.
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
-  title: { default: title, template: `%s | ${title}` },
-  description,
+  title: { default: SITE.name, template: `%s | ${SITE.shortName}` },
+  description: SITE.description,
+  applicationName: SITE.shortName,
+  keywords: SITE.keywords,
+  authors: [{ name: "OLAK Events Group" }],
+  creator: "OLAK Events Group",
+  publisher: "OLAK Events Group",
+  category: "Business",
+  alternates: { canonical: "/" },
   openGraph: {
-    title,
-    description,
     type: "website",
-    images: [{ url: "/brand/logo-main.webp", width: 1045, height: 536, alt: title }],
+    siteName: SITE.name,
+    locale: SITE.locale,
+    url: "/",
+    title: SITE.name,
+    description: SITE.description,
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image", title: SITE.name, description: SITE.description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b18",
+  themeColor: SITE.themeColor,
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
