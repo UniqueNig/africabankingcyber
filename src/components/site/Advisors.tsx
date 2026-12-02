@@ -2,13 +2,14 @@ import Image from "next/image";
 import { UserRound } from "lucide-react";
 import type { Advisor } from "@/lib/types";
 import { Reveal } from "../ui/Reveal";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function Advisors({ advisors }: { advisors: Advisor[] }) {
   const pending = advisors.length === 0;
   return (
-    <section id="advisors" aria-labelledby="advisors-title" className="relative overflow-hidden bg-ink-0 py-24 lg:py-32">
-      <div className="bg-cyber-grid absolute inset-0 opacity-40" aria-hidden />
+    <section id="advisors" aria-labelledby="advisors-title" className="relative isolate overflow-hidden py-24 lg:py-32">
+      <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
         <SectionHeading
           id="advisors-title"

@@ -192,6 +192,14 @@ export const SETTINGS_FIELDS: { section: string; fields: Field[] }[] = [
     ],
   },
   {
+    section: "Section backgrounds",
+    fields: [
+      { name: "eventsBg", label: "Upcoming Events background", type: "image", folder: "backgrounds", help: "Wide event photo. It is tinted navy and darkened automatically." },
+      { name: "partnersBg", label: "Past Event Partners background", type: "image", folder: "backgrounds" },
+      { name: "testimonialsBg", label: "Testimonials background", type: "image", folder: "backgrounds" },
+    ],
+  },
+  {
     section: "Footer & contact",
     fields: [
       { name: "organizerName", label: "Organizer name", type: "text", required: true },

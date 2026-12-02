@@ -47,13 +47,13 @@ export default async function HomePage() {
           image={c.settings.aboutImage}
           regions={c.events.map((e) => e.navLabel)}
         />
-        <Events events={c.events} />
+        <Events events={c.events} background={c.settings.eventsBg} />
         <Advisors advisors={c.advisors} />
-        <PastPartners partners={c.partners} />
+        <PastPartners partners={c.partners} background={c.settings.partnersBg} />
         <MediaPartners partners={c.mediaPartners} />
         <Gallery images={c.gallery} />
         <Videos videos={c.videos} />
-        <Testimonials items={c.testimonials} />
+        <Testimonials items={c.testimonials} background={c.settings.testimonialsBg} />
       </main>
       <Footer settings={c.settings} />
     </VideoModalProvider>

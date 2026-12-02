@@ -2,12 +2,13 @@ import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/types";
 import { SocialIcons } from "./SocialIcons";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 
 export function Footer({ settings }: { settings: SiteSettings }) {
   const tel = settings.contactPhone.replace(/[^\d+]/g, "");
   return (
-    <footer id="contact" className="relative overflow-hidden border-t border-rule bg-ink-0 pt-20 pb-8">
-      <div className="bg-cyber-grid absolute inset-0 opacity-30" aria-hidden />
+    <footer id="contact" className="relative isolate overflow-hidden border-t border-rule pt-20 pb-8">
+      <SectionBackdrop variant="deep" glow="left" grid />
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-cyber to-transparent" />
 
       <div className="container-site relative grid gap-12 md:grid-cols-3 md:gap-8">

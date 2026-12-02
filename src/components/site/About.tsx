@@ -1,15 +1,15 @@
 import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { Reveal } from "../ui/Reveal";
+import { OrbitRings, SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 
 type Props = { title: string; paragraphs: string[]; image: string; regions: string[] };
 
 export function About({ title, paragraphs, image, regions }: Props) {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden py-24 lg:py-32">
-      <div className="bg-cyber-grid absolute inset-0 opacity-50" aria-hidden />
-      <div className="absolute -top-40 -right-40 size-[520px] rounded-full bg-royal/25 blur-[120px]" aria-hidden />
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden py-24 lg:py-32">
+      <SectionBackdrop variant="base" glow="right" grid />
 
       <div className="container-site relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -37,6 +37,7 @@ export function About({ title, paragraphs, image, regions }: Props) {
         </div>
 
         <Reveal delay={0.15} className="relative">
+          <OrbitRings className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2 opacity-80" />
           {/* HUD frame */}
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-rule-2">
             <Image src={image} alt="Speaker at a past OLAK Events summit" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />

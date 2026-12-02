@@ -2,13 +2,13 @@ import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { SummitEvent } from "@/lib/types";
 import { CompareImage } from "../ui/CompareImage";
 import { Reveal } from "../ui/Reveal";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 
-export function Events({ events }: { events: SummitEvent[] }) {
+export function Events({ events, background }: { events: SummitEvent[]; background: string }) {
   return (
-    <section id="events" aria-labelledby="events-title" className="relative py-24 lg:py-32">
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-rule-2 to-transparent" />
-      <div className="absolute top-1/3 -left-40 size-[480px] rounded-full bg-cyber/10 blur-[120px]" aria-hidden />
+    <section id="events" aria-labelledby="events-title" className="relative isolate overflow-hidden py-24 lg:py-32">
+      <SectionBackdrop variant="photo" image={background} veil="center" />
 
       <div className="container-site relative">
         <SectionHeading id="events-title" kicker="Upcoming" title="Our Upcoming Events Across Africa" />

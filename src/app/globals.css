@@ -35,6 +35,7 @@
   --animate-blink: blink 1.6s steps(2, start) infinite;
   --animate-float: float 9s ease-in-out infinite;
   --animate-spin-slow: spin 40s linear infinite;
+  --animate-grid-drift: grid-drift 24s linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -52,6 +53,10 @@
   }
   @keyframes blink {
     to { visibility: hidden; }
+  }
+  @keyframes grid-drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(56px, 56px, 0); }
   }
   @keyframes float {
     0%, 100% { transform: translate3d(0, 0, 0); }
@@ -94,8 +99,8 @@ body {
 /* Faint blueprint grid, faded at the edges */
 @utility bg-cyber-grid {
   background-image:
-    linear-gradient(to right, rgb(127 200 246 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(127 200 246 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(127 200 246 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(127 200 246 / 0.09) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }

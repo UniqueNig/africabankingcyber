@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Play } from "lucide-react";
 import type { Video } from "@/lib/types";
 import { Reveal } from "../ui/Reveal";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 import { useVideoModal } from "../ui/VideoModal";
 
@@ -26,8 +27,8 @@ export function Videos({ videos }: { videos: Video[] }) {
   if (videos.length === 0) return null;
 
   return (
-    <section id="videos" aria-labelledby="videos-title" className="relative overflow-hidden bg-ink-0 py-24 lg:py-32">
-      <div className="bg-cyber-grid absolute inset-0 opacity-40" aria-hidden />
+    <section id="videos" aria-labelledby="videos-title" className="relative isolate overflow-hidden py-24 lg:py-32">
+      <SectionBackdrop variant="base" glow="left" />
       <div className="container-site relative">
         <SectionHeading id="videos-title" kicker="Watch" title="Our Events in Videos" />
 

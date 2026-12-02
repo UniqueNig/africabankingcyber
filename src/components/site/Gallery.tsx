@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import type { GalleryImage } from "@/lib/types";
 import { Reveal } from "../ui/Reveal";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const AUTOPLAY_MS = 5000;
@@ -34,8 +35,8 @@ export function Gallery({ images }: { images: GalleryImage[] }) {
   const current = images[index];
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="relative py-24 lg:py-32">
-      <div className="absolute top-1/4 -right-40 size-[480px] rounded-full bg-royal/20 blur-[120px]" aria-hidden />
+    <section id="gallery" aria-labelledby="gallery-title" className="relative isolate overflow-hidden py-24 lg:py-32">
+      <SectionBackdrop variant="alt" glow="right" grid />
       <div className="container-site relative">
         <SectionHeading id="gallery-title" kicker="Gallery" title="Our Past Events in Pictures" />
 

@@ -1,17 +1,19 @@
 import type { CSSProperties } from "react";
 import type { Partner } from "@/lib/types";
 import { Reveal } from "../ui/Reveal";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 import { LogoTile } from "./LogoTile";
 
 /** "Past Event Partners" as a continuous two-row logo slideshow. */
-export function PastPartners({ partners }: { partners: Partner[] }) {
+export function PastPartners({ partners, background }: { partners: Partner[]; background: string }) {
   if (partners.length === 0) return null;
   const half = Math.ceil(partners.length / 2);
   const rows = [partners.slice(0, half), partners.slice(half)];
 
   return (
-    <section id="partners" aria-labelledby="partners-title" className="relative py-24 lg:py-28">
+    <section id="partners" aria-labelledby="partners-title" className="relative isolate overflow-hidden py-24 lg:py-28">
+      <SectionBackdrop variant="photo" image={background} veil="center" />
       <div className="container-site">
         <SectionHeading id="partners-title" kicker="Trusted By" title="Past Event Partners" />
       </div>
@@ -40,8 +42,8 @@ export function PastPartners({ partners }: { partners: Partner[] }) {
 export function MediaPartners({ partners }: { partners: Partner[] }) {
   if (partners.length === 0) return null;
   return (
-    <section id="media-partners" aria-labelledby="media-title" className="relative overflow-hidden bg-ink-0 py-24 lg:py-28">
-      <div className="bg-cyber-grid absolute inset-0 opacity-40" aria-hidden />
+    <section id="media-partners" aria-labelledby="media-title" className="relative isolate overflow-hidden py-24 lg:py-28">
+      <SectionBackdrop variant="base" glow="right" />
       <div className="container-site relative">
         <SectionHeading id="media-title" kicker="In The Media" title="Regional Media Partners" />
         <ul className="mt-14 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">

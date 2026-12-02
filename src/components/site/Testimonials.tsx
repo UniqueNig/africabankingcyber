@@ -6,12 +6,13 @@ import Autoplay from "embla-carousel-autoplay";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Video } from "@/lib/types";
 import { Reveal } from "../ui/Reveal";
+import { SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 import { useVideoModal } from "../ui/VideoModal";
 import { PlayBadge, ytThumb } from "./Videos";
 
 /** Vertical video cards in a looping carousel. */
-export function Testimonials({ items }: { items: Video[] }) {
+export function Testimonials({ items, background }: { items: Video[]; background: string }) {
   const { open } = useVideoModal();
   const [ref, api] = useEmblaCarousel({ loop: items.length > 3, align: "start" }, [
     Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true }),
@@ -19,8 +20,8 @@ export function Testimonials({ items }: { items: Video[] }) {
   if (items.length === 0) return null;
 
   return (
-    <section id="testimonials" aria-labelledby="testimonials-title" className="relative overflow-hidden py-24 lg:py-32">
-      <div className="absolute bottom-0 -left-40 size-[480px] rounded-full bg-teal/15 blur-[120px]" aria-hidden />
+    <section id="testimonials" aria-labelledby="testimonials-title" className="relative isolate overflow-hidden py-24 lg:py-32">
+      <SectionBackdrop variant="photo" image={background} veil="left" />
       <div className="container-site relative">
         <div className="flex flex-col items-center gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading id="testimonials-title" kicker="Testimonials" title="Testimonials from our Community" align="left" />

@@ -59,6 +59,10 @@ export type SiteSettings = {
   aboutTitle: string;
   aboutParagraphs: string[];
   aboutImage: string;
+  /** Photo backgrounds for the three photo sections. */
+  eventsBg: string;
+  partnersBg: string;
+  testimonialsBg: string;
   contactEmail: string;
   contactPhone: string;
   organizerName: string;
