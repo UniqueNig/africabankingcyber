@@ -165,7 +165,7 @@ export const westAfrica: RegionalSite = {
   ],
 
   pastTitle: "Past Events on AI",
-  pastEventName: "AI Forum Nigeria",
+  pastEventName: "1st AI Forum Nigeria",
   // TODO(client): the brief leaves "Pictures" empty; these are photos from the existing gallery.
   pastImages: [
     "/gallery/event-01.webp",

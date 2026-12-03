@@ -71,7 +71,7 @@ export const defaultContent: SiteContent = {
     },
     {
       slug: "ai-forum-nigeria",
-      title: "3rd AI Forum Nigeria",
+      title: "2nd AI Forum Nigeria",
       navLabel: "AI Forum Nigeria",
       city: "Lagos",
       country: "Nigeria",

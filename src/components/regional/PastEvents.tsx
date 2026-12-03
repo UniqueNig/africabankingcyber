@@ -19,7 +19,7 @@ export function PastEvents({ title, eventName, images, videos }: Props) {
     <section id="past-events" aria-labelledby="past-events-title" className="relative isolate overflow-hidden py-24 lg:py-32">
       <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
-        <SectionHeading id="past-events-title" kicker={eventName} title={title} />
+        <SectionHeading id="past-events-title" kicker={eventName} kickerBelow title={title} />
 
         {videos.length > 0 && (
           <ul className="mt-14 grid gap-6 sm:grid-cols-2">

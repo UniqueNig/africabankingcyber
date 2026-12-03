@@ -314,7 +314,7 @@ export const REGION_FIELDS: FieldSection[] = [
     section: "Past Events",
     fields: [
       { name: "pastTitle", label: "Heading", type: "text", required: true, placeholder: "Past Events on AI" },
-      { name: "pastEventName", label: "Event name", type: "text", placeholder: "AI Forum Nigeria" },
+      { name: "pastEventName", label: "Event name", type: "text", placeholder: "1st AI Forum Nigeria", help: "Shown under the section title and on each video." },
       { name: "pastImages", label: "Pictures", type: "images", folder: "regions" },
       { name: "pastVideos", label: "Videos", type: "youtubeList", help: "YouTube links, one per line." },
     ],
