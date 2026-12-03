@@ -170,6 +170,7 @@ export const RegionalSiteModel = model<RegionalSite>(
       attendTitle: String,
       attendOrganisations: [String],
       attendDesignations: [String],
+      attendImage: String,
       pastTitle: String,
       pastEventName: String,
       pastImages: [String],

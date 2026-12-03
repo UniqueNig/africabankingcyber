@@ -317,6 +317,7 @@ export const REGION_FIELDS: FieldSection[] = [
       { name: "attendTitle", label: "Heading", type: "text", required: true },
       { name: "attendOrganisations", label: "Senior decision makers from", type: "lines", help: linesHelp },
       { name: "attendDesignations", label: "Target designations include", type: "lines", help: linesHelp },
+      { name: "attendImage", label: "Picture", type: "image", folder: "regions", help: "Shown in a circle, so a photo of delegates with faces near the middle works best." },
     ],
   },
   {

@@ -1,13 +1,10 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  BadgeCheck,
-  Building2,
   ChevronDown,
   Mail,
   Phone,
   Sparkles,
-  UserCheck,
   Zap,
 } from "lucide-react";
 import type { ItemGroup, Stat, TitledText } from "@/lib/types";
@@ -245,53 +242,79 @@ export function WhoShouldAttend({
   title,
   organisations,
   designations,
+  image,
 }: {
   title: string;
   organisations: string[];
   designations: string[];
+  image?: string;
 }) {
   if (organisations.length === 0 && designations.length === 0) return null;
   return (
     <section id="who-should-attend" aria-labelledby="attend-title" className="relative isolate overflow-hidden py-24 lg:py-32">
       <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
-        <SectionHeading id="attend-title" kicker="Audience" title={title} />
-        <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          {organisations.length > 0 && (
-            <Reveal className="h-full">
-              <div className="h-full rounded-2xl panel p-7">
-                <h3 className="flex items-center gap-3 font-display text-xl font-extrabold text-white">
-                  <Building2 className="size-6 text-cyber" /> Senior decision makers from
-                </h3>
-                <ul className="mt-6 space-y-2.5">
-                  {organisations.map((o) => (
-                    <li key={o} className="flex items-center gap-3 rounded-lg border border-rule bg-ink-0/40 px-4 py-2.5 text-text-2">
-                      <span className="size-1.5 shrink-0 rounded-full bg-gold" />
+        <SectionHeading id="attend-title" kicker="Audience" title={title} align="left" />
+
+        {/* Organisations as pills */}
+        {organisations.length > 0 && (
+          <div className="mt-10">
+            <h3 className="font-tech text-xs font-semibold tracking-[0.25em] text-cyber-2 uppercase">Senior decision makers from</h3>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {organisations.map((o, i) => (
+                <li key={o}>
+                  <Reveal delay={(i % 4) * 0.05} y={12} className="h-full">
+                    <span className="flex h-full min-h-14 items-center rounded-full border border-cyber/25 bg-ink-1/80 px-6 py-3 text-sm leading-snug font-semibold text-white transition duration-300 hover:border-cyber hover:bg-cyber/10">
                       {o}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          )}
-          {designations.length > 0 && (
-            <Reveal delay={0.1} className="h-full">
-              <div className="h-full rounded-2xl panel p-7">
-                <h3 className="flex items-center gap-3 font-display text-xl font-extrabold text-white">
-                  <UserCheck className="size-6 text-cyber" /> Target designations include
+                    </span>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Ringed photo + designations */}
+        {designations.length > 0 && (
+          <div className={`mt-20 grid items-center gap-14 ${image ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16" : ""}`}>
+            {image && (
+              <Reveal className="relative mx-auto aspect-square w-full max-w-[min(100%,26rem)]">
+                {[0, 4, 8, 12].map((inset, i) => (
+                  <span
+                    key={inset}
+                    aria-hidden
+                    className="absolute rounded-full border border-cyber-2/20"
+                    style={{ inset: `${inset}%`, opacity: 0.45 + i * 0.15 }}
+                  />
+                ))}
+                <span aria-hidden className="absolute inset-0 animate-spin-slow [animation-duration:30s]">
+                  <span className="absolute top-1/2 left-0 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyber shadow-[0_0_14px_3px_rgb(40_161_239/0.9)]" />
+                </span>
+                <div className="absolute inset-[16%] overflow-hidden rounded-full border-2 border-cyber shadow-[0_0_50px_-8px_rgb(40_161_239/0.7)]">
+                  <Image src={image} alt="Delegates at a past summit" fill sizes="(min-width: 1024px) 30vw, 70vw" className="object-cover" />
+                </div>
+              </Reveal>
+            )}
+
+            <div>
+              <Reveal>
+                <h3 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+                  Target <span className="text-gradient-cyber">designations include</span>
                 </h3>
-                <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                  {designations.map((d) => (
-                    <li key={d} className="flex items-start gap-2.5 text-sm text-text-2">
-                      <BadgeCheck className="mt-0.5 size-4 shrink-0 text-teal" />
+              </Reveal>
+              <ul className="mt-7 grid gap-x-10 sm:grid-cols-2">
+                {designations.map((d, i) => (
+                  <li key={d} className={`border-b border-cyber/20 ${i < 2 ? "sm:border-t" : ""} ${i === 0 ? "border-t" : ""}`}>
+                    <Reveal delay={Math.min(i, 12) * 0.03} y={8} className="flex items-start gap-3 py-3 text-sm leading-snug text-text-2">
+                      <span aria-hidden className="mt-1 size-2 shrink-0 rounded-full border-2 border-cyber" />
                       {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          )}
-        </div>
+                    </Reveal>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

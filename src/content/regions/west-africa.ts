@@ -123,6 +123,7 @@ export const westAfrica: RegionalSite = {
   ],
 
   attendTitle: "Who Should Attend?",
+  attendImage: "/gallery/event-02.webp",
   attendOrganisations: [
     "Financial regulators",
     "Central banks",

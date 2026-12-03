@@ -120,6 +120,7 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
           title={site.attendTitle}
           organisations={site.attendOrganisations}
           designations={site.attendDesignations}
+          image={site.attendImage}
         />
         <PastEvents title={site.pastTitle} eventName={site.pastEventName} images={site.pastImages} videos={site.pastVideos} />
         <WhoShouldSponsor title={site.sponsorTitle} intro={site.sponsorIntro} categories={site.sponsorCategories} />

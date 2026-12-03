@@ -143,6 +143,8 @@ export type RegionalSite = {
   attendTitle: string;
   attendOrganisations: string[];
   attendDesignations: string[];
+  /** Photo shown in the ringed circle beside the designations. */
+  attendImage?: string;
 
   pastTitle: string;
   pastEventName?: string;
