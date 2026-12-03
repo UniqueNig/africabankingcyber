@@ -122,6 +122,7 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
           designations={site.attendDesignations}
           image={site.attendImage}
         />
+        <PastPartners partners={c.partners} background={c.settings.partnersBg} />
         <PastEvents title={site.pastTitle} eventName={site.pastEventName} images={site.pastImages} videos={site.pastVideos} />
         <WhoShouldSponsor title={site.sponsorTitle} intro={site.sponsorIntro} categories={site.sponsorCategories} />
         <Reasons title={site.reasonsTitle} items={site.reasons} background={site.heroImages[0] ?? c.settings.eventsBg} />
@@ -133,8 +134,7 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
           mailto={mailto}
         />
 
-        {/* Shared with the main site, from Past Event Partners down */}
-        <PastPartners partners={c.partners} background={c.settings.partnersBg} />
+        {/* Shared with the main site */}
         <MediaPartners partners={c.mediaPartners} />
         <Gallery images={c.gallery} />
         <Videos videos={c.videos} />

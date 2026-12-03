@@ -12,6 +12,7 @@ import { Reveal } from "../ui/Reveal";
 import { OrbitRings, SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 import { CountUp } from "./CountUp";
+import { ExpandableList } from "./ExpandableList";
 import { ReadMore } from "./ReadMore";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -84,7 +85,7 @@ export function FocusAreas({
       <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
         <SectionHeading id="focus-title" kicker="Focus Areas" title={title} />
-        <ol className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ExpandableList as="ol" limit={4} className="mt-14 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {items.map((item, i) => (
             <li key={i}>
               <Reveal delay={(i % 4) * 0.08} className="h-full">
@@ -102,7 +103,7 @@ export function FocusAreas({
               </Reveal>
             </li>
           ))}
-        </ol>
+        </ExpandableList>
 
         {closingTitle && (
           <Reveal delay={0.1}>
@@ -133,7 +134,7 @@ export function MarketDrivers({ title, items, background }: { title: string; ite
       <SectionBackdrop variant="photo" image={background} veil="center" />
       <div className="container-site relative">
         <SectionHeading id="drivers-title" kicker="Why Now" title={title} />
-        <ul className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <ExpandableList limit={6} className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {items.map((item, i) => (
             <li key={i}>
               <Reveal delay={(i % 3) * 0.08} className="h-full">
@@ -149,7 +150,7 @@ export function MarketDrivers({ title, items, background }: { title: string; ite
               </Reveal>
             </li>
           ))}
-        </ul>
+        </ExpandableList>
       </div>
     </section>
   );
@@ -331,7 +332,7 @@ export function KeyTopics({ title, topics }: { title: string; topics: string[] }
       <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
         <SectionHeading id="topics-title" kicker="Agenda" title={title} />
-        <ol className="mx-auto mt-14 max-w-5xl divide-y divide-rule border-y border-rule">
+        <ExpandableList as="ol" limit={5} className="mx-auto mt-14 max-w-5xl divide-y divide-rule border-y border-rule">
           {topics.map((t, i) => (
             <li key={i}>
               <Reveal y={16} delay={(i % 5) * 0.04}>
@@ -343,7 +344,7 @@ export function KeyTopics({ title, topics }: { title: string; topics: string[] }
               </Reveal>
             </li>
           ))}
-        </ol>
+        </ExpandableList>
       </div>
     </section>
   );

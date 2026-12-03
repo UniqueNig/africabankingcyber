@@ -392,7 +392,7 @@ export const westAfrica: RegionalSite = {
   contactTitle: "Contact Us",
   contactIntro: "For Speaking and Partnership Inquiries",
 
-  seoTitle: "Africa Banking Cyber-AI & Resilience Summit Nigeria 2027 | Lagos, 20–21 July",
+  seoTitle: "Africa Banking Cyber-AI & Resilience Summit Nigeria 2027 | Lagos, 20 July",
   seoDescription:
-    "ABCARS 2027 – Nigeria Edition, Lagos, 20–21 July 2027: banks, regulators, fintechs and AI innovators on AI-driven fraud, CBN APP fraud compliance, SOCs and cyber resilience.",
+    "ABCARS 2027 – Nigeria Edition, Lagos, 20 July 2027: banks, regulators, fintechs and AI innovators on AI-driven fraud, CBN APP fraud compliance, SOCs and cyber resilience.",
 };
