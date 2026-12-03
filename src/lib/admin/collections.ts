@@ -296,6 +296,13 @@ export const REGION_FIELDS: FieldSection[] = [
     ],
   },
   {
+    section: "Key Topics and Themes",
+    fields: [
+      { name: "topicsTitle", label: "Heading", type: "text", required: true },
+      { name: "topics", label: "Topics", type: "lines", help: linesHelp },
+    ],
+  },
+  {
     section: "What to Expect",
     fields: [
       { name: "expectTitle", label: "Heading", type: "text", required: true },
@@ -317,13 +324,6 @@ export const REGION_FIELDS: FieldSection[] = [
       { name: "pastEventName", label: "Event name", type: "text", placeholder: "1st AI Forum Nigeria", help: "Shown under the section title and on each video." },
       { name: "pastImages", label: "Pictures", type: "images", folder: "regions" },
       { name: "pastVideos", label: "Videos", type: "youtubeList", help: "YouTube links, one per line." },
-    ],
-  },
-  {
-    section: "Key Topics and Themes",
-    fields: [
-      { name: "topicsTitle", label: "Heading", type: "text", required: true },
-      { name: "topics", label: "Topics", type: "lines", help: linesHelp },
     ],
   },
   {

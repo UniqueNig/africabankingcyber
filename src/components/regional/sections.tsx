@@ -223,7 +223,7 @@ export function WhatToExpect({ title, items }: { title: string; items: string[] 
   if (items.length === 0) return null;
   return (
     <section id="what-to-expect" aria-labelledby="expect-title" className="relative isolate overflow-hidden py-24 lg:py-28">
-      <SectionBackdrop variant="alt" glow="left" />
+      <SectionBackdrop variant="base" glow="right" />
       <div className="container-site relative grid items-center gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <SectionHeading id="expect-title" kicker="The Experience" title={title} align="left" />
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -261,7 +261,7 @@ export function WhoShouldAttend({
   if (organisations.length === 0 && designations.length === 0) return null;
   return (
     <section id="who-should-attend" aria-labelledby="attend-title" className="relative isolate overflow-hidden py-24 lg:py-32">
-      <SectionBackdrop variant="base" glow="right" grid />
+      <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
         <SectionHeading id="attend-title" kicker="Audience" title={title} />
         <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -313,7 +313,7 @@ export function KeyTopics({ title, topics }: { title: string; topics: string[] }
   if (topics.length === 0) return null;
   return (
     <section id="topics" aria-labelledby="topics-title" className="relative isolate overflow-hidden py-24 lg:py-32">
-      <SectionBackdrop variant="base" glow="left" grid />
+      <SectionBackdrop variant="alt" glow="left" grid />
       <div className="container-site relative">
         <SectionHeading id="topics-title" kicker="Agenda" title={title} />
         <ol className="mx-auto mt-14 max-w-5xl divide-y divide-rule border-y border-rule">

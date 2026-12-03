@@ -116,6 +116,7 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
         />
         <MarketDrivers title={site.driversTitle} items={site.drivers} background={c.settings.eventsBg} />
         <EventNumbers title={site.numbersTitle} stats={site.numbers} />
+        <KeyTopics title={site.topicsTitle} topics={site.topics} />
         <WhatToExpect title={site.expectTitle} items={site.expect} />
         <WhoShouldAttend
           title={site.attendTitle}
@@ -123,7 +124,6 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
           designations={site.attendDesignations}
         />
         <PastEvents title={site.pastTitle} eventName={site.pastEventName} images={site.pastImages} videos={site.pastVideos} />
-        <KeyTopics title={site.topicsTitle} topics={site.topics} />
         <WhoShouldSponsor title={site.sponsorTitle} intro={site.sponsorIntro} categories={site.sponsorCategories} />
         <Reasons title={site.reasonsTitle} items={site.reasons} background={site.heroImages[0] ?? c.settings.eventsBg} />
         <ContactBand
