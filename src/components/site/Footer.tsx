@@ -25,7 +25,7 @@ export function Footer({ settings, logo = MAIN_LOGO }: { settings: SiteSettings;
           <h2 className="font-tech text-xs font-semibold tracking-[0.25em] text-cyber-2 uppercase">Organized By</h2>
           {settings.organizerLogo ? (
             <span className="mt-5 rounded-2xl bg-white p-3">
-              <Image src={settings.organizerLogo} alt={settings.organizerName} width={240} height={96} className="h-16 w-auto" />
+              <Image src={settings.organizerLogo} alt={settings.organizerName} width={467} height={496} className="h-24 w-auto" />
             </span>
           ) : (
             <p className="mt-5 font-display text-2xl font-black tracking-wide text-white">{settings.organizerName}</p>
