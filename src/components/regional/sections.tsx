@@ -162,31 +162,50 @@ export function MarketDrivers({ title, items, background }: { title: string; ite
 /* Event in Numbers + What to Expect                                   */
 /* ------------------------------------------------------------------ */
 
-export function EventNumbers({ title, stats }: { title: string; stats: Stat[] }) {
+export function EventNumbers({ title, stats, background }: { title: string; stats: Stat[]; background?: string }) {
   if (stats.length === 0) return null;
+  const [lead, ...rest] = stats;
   return (
     <section id="numbers" aria-labelledby="numbers-title" className="relative isolate overflow-hidden py-24 lg:py-32">
-      <SectionBackdrop variant="base" glow="right" />
-      <OrbitRings className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[min(110vw,900px)] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+      {background ? (
+        <SectionBackdrop variant="photo" image={background} veil="left" />
+      ) : (
+        <SectionBackdrop variant="base" glow="right" />
+      )}
       <div className="container-site relative">
-        <SectionHeading id="numbers-title" kicker="At a Glance" title={title} />
-        <ul className="mt-14 flex flex-wrap justify-center gap-3 sm:gap-5">
-          {stats.map((s, i) => (
-            <li key={i} className="w-full min-[340px]:w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.84rem)] lg:w-[calc(25%-0.94rem)]">
-              <Reveal delay={(i % 4) * 0.08} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-2xl panel px-3 py-6 text-center transition duration-500 hover:border-cyber/60 sm:p-6">
-                  <span className="absolute inset-x-6 top-0 h-px bg-linear-to-r from-transparent via-cyber to-transparent opacity-60" />
-                  <p className="font-display text-3xl font-black whitespace-nowrap text-gradient-cyber sm:text-5xl">
-                    <CountUp value={s.value} />
-                  </p>
-                  <p className="mt-2 font-tech text-[0.6875rem] leading-snug font-semibold tracking-[0.06em] wrap-break-word hyphens-auto text-text-2 uppercase sm:text-sm sm:tracking-[0.15em]">
-                    {s.label}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        <SectionHeading id="numbers-title" kicker="At a Glance" title={title} align="left" />
+
+        <div className={`mt-12 grid items-center gap-14 lg:mt-8 lg:gap-16 ${rest.length ? "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" : ""}`}>
+          {/* Headline figure in the ring */}
+          <Reveal className="relative mx-auto aspect-square w-full max-w-[min(100%,26rem)]">
+            <OrbitRings className="absolute inset-0" />
+            <div className="absolute inset-[19%] grid place-items-center rounded-full border border-cyber/40 bg-[radial-gradient(circle_at_50%_35%,#0d2a6b,#071233_70%)] p-6 text-center shadow-[0_0_60px_-10px_rgb(40_161_239/0.55),inset_0_0_40px_rgb(40_161_239/0.18)]">
+              <div>
+                <p className="font-display text-5xl font-black whitespace-nowrap text-cyber sm:text-6xl lg:text-7xl">
+                  <CountUp value={lead.value} />
+                </p>
+                <p className="mx-auto mt-2 max-w-[12rem] text-sm leading-snug font-bold text-white sm:text-base">{lead.label}</p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* The other figures */}
+          {rest.length > 0 && (
+            <ul className="border-t border-cyber/30">
+              {rest.map((s, i) => (
+                <li key={i} className="group relative border-b border-cyber/30">
+                  <Reveal delay={i * 0.06} y={12} className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-4 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6 sm:py-6">
+                    <p className="font-display text-4xl font-black whitespace-nowrap text-white sm:text-5xl">
+                      <CountUp value={s.value} />
+                    </p>
+                    <p className="text-base leading-snug font-bold text-text-2 sm:text-lg">{s.label}</p>
+                  </Reveal>
+                  <span className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-linear-to-r from-cyber to-teal transition-transform duration-700 ease-cyber group-hover:scale-x-100" />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   );

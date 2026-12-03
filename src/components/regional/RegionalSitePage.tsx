@@ -113,7 +113,7 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
           closingText={site.focusClosingText}
         />
         <MarketDrivers title={site.driversTitle} items={site.drivers} background={c.settings.eventsBg} />
-        <EventNumbers title={site.numbersTitle} stats={site.numbers} />
+        <EventNumbers title={site.numbersTitle} stats={site.numbers} background={site.numbersImage} />
         <KeyTopics title={site.topicsTitle} topics={site.topics} />
         <WhatToExpect title={site.expectTitle} items={site.expect} />
         <WhoShouldAttend

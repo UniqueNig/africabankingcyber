@@ -293,7 +293,8 @@ export const REGION_FIELDS: FieldSection[] = [
     section: "Event in Numbers",
     fields: [
       { name: "numbersTitle", label: "Heading", type: "text", required: true },
-      { name: "numbers", label: "Figures", type: "stats", help: "The number counts up on screen. Write it as it should read, e.g. 300+ or 85%." },
+      { name: "numbers", label: "Figures", type: "stats", help: "The first figure goes in the big circle; the rest are listed beside it. The number counts up on screen. Write it as it should read, e.g. 300+ or 85%." },
+      { name: "numbersImage", label: "Background picture", type: "image", folder: "regions", help: "Landscape photo of an audience, at least 1920px wide. It is darkened and tinted blue." },
     ],
   },
   {

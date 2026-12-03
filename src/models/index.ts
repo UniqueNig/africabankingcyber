@@ -164,6 +164,7 @@ export const RegionalSiteModel = model<RegionalSite>(
       drivers: [titledText],
       numbersTitle: String,
       numbers: [new Schema({ value: String, label: String }, { _id: false })],
+      numbersImage: String,
       expectTitle: String,
       expect: [String],
       attendTitle: String,

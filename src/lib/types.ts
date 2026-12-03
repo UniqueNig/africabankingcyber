@@ -134,6 +134,8 @@ export type RegionalSite = {
 
   numbersTitle: string;
   numbers: Stat[];
+  /** Background photo for Event in Numbers (an audience shot works best). */
+  numbersImage?: string;
 
   expectTitle: string;
   expect: string[];

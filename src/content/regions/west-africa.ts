@@ -102,6 +102,7 @@ export const westAfrica: RegionalSite = {
   ],
 
   numbersTitle: "Event in Numbers",
+  numbersImage: "/gallery/event-01.webp",
   numbers: [
     { value: "300+", label: "Attendees" },
     { value: "85%", label: "Decision Makers" },
