@@ -269,7 +269,8 @@ export const REGION_FIELDS: FieldSection[] = [
     section: "Event Overview",
     fields: [
       { name: "overviewTitle", label: "Heading", type: "text", required: true },
-      { name: "overviewParagraphs", label: "Paragraphs", type: "paragraphs" },
+      { name: "overviewParagraphs", label: "Paragraphs", type: "paragraphs", help: "The first paragraph shows in full; the rest open with “Read more”." },
+      { name: "overviewImage", label: "Picture", type: "image", folder: "regions", help: "Landscape photo (e.g. from a past event), at least 1200px wide." },
     ],
   },
   {

@@ -3,10 +3,8 @@ import {
   ArrowRight,
   BadgeCheck,
   Building2,
-  CalendarDays,
   ChevronDown,
   Mail,
-  MapPin,
   Phone,
   Sparkles,
   UserCheck,
@@ -17,6 +15,7 @@ import { Reveal } from "../ui/Reveal";
 import { OrbitRings, SectionBackdrop } from "../ui/SectionBackdrop";
 import { SectionHeading } from "../ui/SectionHeading";
 import { CountUp } from "./CountUp";
+import { ReadMore } from "./ReadMore";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -27,67 +26,41 @@ const pad = (n: number) => String(n).padStart(2, "0");
 type OverviewProps = {
   title: string;
   paragraphs: string[];
-  logo: { src: string; width: number; height: number; alt: string };
+  image?: string;
   region: string;
   edition: string;
-  date: string;
-  place: string;
 };
 
-export function Overview({ title, paragraphs, logo, region, edition, date, place }: OverviewProps) {
+export function Overview({ title, paragraphs, image, region, edition }: OverviewProps) {
   if (paragraphs.length === 0) return null;
   return (
     <section id="overview" aria-labelledby="overview-title" className="relative isolate overflow-hidden py-24 lg:py-32">
       <SectionBackdrop variant="base" glow="right" grid />
-      <div className="container-site relative grid items-start gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-20">
-        <div>
+      <div
+        className={`container-site relative grid items-center gap-12 lg:gap-16 ${image ? "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" : ""}`}
+      >
+        <div className={image ? undefined : "max-w-4xl"}>
           <SectionHeading id="overview-title" kicker={`${region} · ${edition}`} title={title} align="left" />
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-text-2 sm:text-lg">
-            {paragraphs.map((p, i) => (
-              <Reveal key={i} delay={0.05 + i * 0.06}>
-                <p>{p}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delay={0.08} className="mt-6">
+            <ReadMore paragraphs={paragraphs} />
+          </Reveal>
         </div>
 
-        {/* Event fact card */}
-        <Reveal delay={0.15} className="relative lg:sticky lg:top-28">
-          <OrbitRings className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[125%] -translate-x-1/2 -translate-y-1/2 opacity-70" />
-          <div className="relative overflow-hidden rounded-2xl panel p-7 sm:p-8">
-            <div className="absolute inset-x-0 top-0 h-px animate-scan bg-cyber/80 [animation-duration:5s]" />
-            <span className="block rounded-xl bg-white p-3">
-              <Image src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} className="mx-auto h-28 w-auto" />
-            </span>
-            <ul className="mt-7 space-y-4">
-              <li className="flex items-start gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-linear-to-br from-cyber to-royal text-white">
-                  <CalendarDays className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-tech text-[11px] tracking-[0.2em] text-text-3 uppercase">Date</span>
-                  <span className="font-display text-lg font-bold text-white">{date}</span>
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-linear-to-br from-teal to-royal text-white">
-                  <MapPin className="size-5" />
-                </span>
-                <span>
-                  <span className="block font-tech text-[11px] tracking-[0.2em] text-text-3 uppercase">Location</span>
-                  <span className="font-display text-lg font-bold text-white">{place}</span>
-                </span>
-              </li>
-            </ul>
-            <a
-              href="#sponsor"
-              className="group mt-7 flex items-center justify-between rounded-xl border border-rule-2 px-5 py-3.5 font-display text-sm font-bold tracking-wider text-white uppercase transition hover:border-cyber hover:bg-cyber/10"
-            >
-              Sponsorship opportunities
-              <ArrowRight className="size-4 text-cyber transition-transform group-hover:translate-x-1" />
-            </a>
-          </div>
-        </Reveal>
+        {image && (
+          <Reveal delay={0.15} className="relative">
+            <OrbitRings className="absolute top-1/2 left-1/2 -z-10 aspect-square w-[115%] -translate-x-1/2 -translate-y-1/2 opacity-60" />
+            <div className="group relative aspect-[3/2] overflow-hidden rounded-2xl border border-rule-2 shadow-[0_30px_80px_-30px_rgb(40_161_239/0.45)]">
+              <Image
+                src={image}
+                alt="Panel session at a past summit"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover transition duration-700 ease-cyber group-hover:scale-105"
+              />
+              <span className="absolute inset-x-0 top-0 h-px animate-scan bg-cyber/80 [animation-duration:5s]" />
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

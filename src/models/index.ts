@@ -155,6 +155,7 @@ export const RegionalSiteModel = model<RegionalSite>(
       tileLogo: String,
       overviewTitle: String,
       overviewParagraphs: [String],
+      overviewImage: String,
       focusTitle: String,
       focusAreas: [titledText],
       focusClosingTitle: String,

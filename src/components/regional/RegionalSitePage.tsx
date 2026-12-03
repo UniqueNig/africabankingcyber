@@ -102,11 +102,9 @@ export async function RegionalSitePage({ slug }: { slug: RegionSlug }) {
         <Overview
           title={site.overviewTitle}
           paragraphs={site.overviewParagraphs}
-          logo={logo}
+          image={site.overviewImage}
           region={event.navLabel}
           edition={site.edition}
-          date={date}
-          place={place}
         />
         <FocusAreas
           title={site.focusTitle}

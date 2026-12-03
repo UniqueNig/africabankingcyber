@@ -14,6 +14,7 @@ export const westAfrica: RegionalSite = {
   tileLogo: "/brand/logo-nigeria.webp",
 
   overviewTitle: "Event Overview",
+  overviewImage: "/gallery/event-10.webp",
   overviewParagraphs: [
     "Nigeria's financial infrastructure is entering a defining era of cyber risk and regulatory accountability. As Africa's largest real-time digital payments hub — anchored by the NIBSS Instant Payment (NIP) rails, tier-1 commercial banks, rapidly scaling fintechs, and agent banking networks — the emergence of AI-powered threats, autonomous attack agents, deepfake social engineering, and emerging cryptographic risks is testing the security foundations of the nation's financial ecosystem.",
     "At the same time, the Central Bank of Nigeria (CBN) Guidelines for Handling Authorised Push Payment (APP) Fraud have fundamentally shifted financial liability onto banks, fintechs, and Other Financial Institutions (OFIs). Under mandatory 48-hour victim reimbursement rules, 50/50 split-liability frameworks, and strict 30-minute inter-bank alert and Early Warning System (EWS) mandates, fraud prevention is no longer merely a customer-protection issue — it is a direct balance-sheet and board-level risk.",

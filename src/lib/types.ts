@@ -121,6 +121,8 @@ export type RegionalSite = {
 
   overviewTitle: string;
   overviewParagraphs: string[];
+  /** Landscape photo beside the overview text. */
+  overviewImage?: string;
 
   focusTitle: string;
   focusAreas: TitledText[];
